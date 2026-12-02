@@ -1,0 +1,10 @@
+pose_detection/
+subway-surfers/art/
+subway-surfers/node_modules/
+subway-surfers/tests/
+subway-surfers/tools/
+node_modules/
+uploads/
+*.bak
+*.log
+.git/
