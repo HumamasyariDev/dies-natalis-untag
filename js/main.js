@@ -9,6 +9,9 @@ import { showIntro, tickIntro, startCountdown, prematureResponse, handlePadRespo
 function onButtonDown(btn, t) {
   const { BTN, TEST_BUTTONS } = gamepadState;
   switch (state.phase) {
+    case 'calib-done':
+      if (btn === BTN.START && !$('calib-id-preview')?.classList.contains('hidden')) confirmCalibIdentity();
+      break;
     case 'intro-pad':
       if (now() >= state.introReadyAt) { sfx.tick(); startCountdown(); }
       break;

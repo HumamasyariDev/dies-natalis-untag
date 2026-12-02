@@ -239,12 +239,16 @@ export function saveIdentity({ id = null, photoDataUrl = null, signatureDataUrl 
   };
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch (err) {
-    console.warn('[Identity] Storage penuh, simpan tanpa foto:', err);
+    console.warn('[Identity] sessionStorage penuh, simpan tanpa foto:', err);
     try {
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ...payload, photoDataUrl: null }));
     } catch (_) {}
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch (err) {
+    console.warn('[Identity] localStorage penuh, dilewati:', err);
   }
   return payload;
 }
@@ -259,12 +263,15 @@ export function updateIdentityPhoto(photoDataUrl) {
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
   } catch (_) {}
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+  } catch (_) {}
   return existing;
 }
 
 export function loadIdentity() {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY);
+    const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch (_) {
     return null;

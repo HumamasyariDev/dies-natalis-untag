@@ -355,6 +355,13 @@ export function retakeCalibPhoto() {
 
 export function confirmCalibIdentity() {
   if (!hasValidIdentity()) {
+    const photoSrc = $('calib-preview-photo')?.getAttribute('src');
+    const sigSrc = $('calib-preview-sig')?.getAttribute('src');
+    if (photoSrc && sigSrc) {
+      saveIdentity({ photoDataUrl: photoSrc, signatureDataUrl: sigSrc });
+    }
+  }
+  if (!hasValidIdentity()) {
     sfx.bad();
     flash('bad');
     $('calib-id-preview')?.classList.add('hidden');
