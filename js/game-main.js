@@ -46,7 +46,7 @@ function onButtonDown(btn, t) {
       if (btn === BTN.START || btn === BTN.CROSS) advanceFromStageClear();
       break;
     case 'result':
-      if (btn === BTN.START && now() >= state.resetUnlockAt) resetGame();
+      // Tidak otomatis reset dari controller; peserta wajib klik tombol PESERTA BARU secara manual.
       break;
   }
 }
@@ -118,7 +118,14 @@ if (fsBtn) {
 $('btn-test-voice')?.addEventListener('click', (e) => {
   e.stopPropagation();
   voice.play('lingkaran', 1.0);
-  state.practiceHint = 'Contoh suara instruksi: "LINGKARAN". Pastikan terdengar lantang!';
+  state.practiceHint = 'Contoh suara: "LINGKARAN". Atur volume headset/speaker agar nyaman!';
+});
+
+$('btn-stage-test-audio')?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  voice.play('segitiga', 1.0);
+  const statusEl = $('sc-audio-status');
+  if (statusEl) statusEl.textContent = '🔊 Memutar contoh suara: "SEGITIGA"...';
 });
 
 $('btn-intro-start')?.addEventListener('click', (e) => {
@@ -133,9 +140,21 @@ $('btn-stage-next')?.addEventListener('click', (e) => {
   advanceFromStageClear();
 });
 
+// Touch/Smart Board responsive pointerdown (instant response without 300ms mobile/IFP delay)
+let lastPsPointerAt = 0;
+document.addEventListener('pointerdown', (e) => {
+  const keyBtn = e.target.closest('.ps-key');
+  if (!keyBtn) return;
+  e.preventDefault();
+  lastPsPointerAt = now();
+  const btn = Number(keyBtn.dataset.btn);
+  if (!Number.isNaN(btn)) onButtonDown(btn, lastPsPointerAt);
+});
+
 document.addEventListener('click', (e) => {
   const keyBtn = e.target.closest('.ps-key');
   if (keyBtn) {
+    if (now() - lastPsPointerAt < 450) return;
     const btn = Number(keyBtn.dataset.btn);
     if (!Number.isNaN(btn)) onButtonDown(btn, now());
     return;

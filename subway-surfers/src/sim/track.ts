@@ -238,6 +238,29 @@ export class Track {
       { kind: 'hurdle', lane: 0, d0: s + 425, d1: s + 425 + OB.hurdle.depth, hint: 'jump' },
       { kind: 'hurdle', lane: 1, d0: s + 425, d1: s + 425 + OB.hurdle.depth, hint: 'jump' },
       { kind: 'hurdle', lane: 2, d0: s + 425, d1: s + 425 + OB.hurdle.depth, hint: 'jump' },
+
+      // 11. Nunduk (Plang Atas) di semua jalur
+      { kind: 'overhead', lane: 0, d0: s + 470, d1: s + 470 + OB.overhead.depth, hint: 'slide' },
+      { kind: 'overhead', lane: 1, d0: s + 470, d1: s + 470 + OB.overhead.depth, hint: 'slide' },
+      { kind: 'overhead', lane: 2, d0: s + 470, d1: s + 470 + OB.overhead.depth, hint: 'slide' },
+
+      // 12. Pindah Jalur (Kereta di jalur kiri & kanan, jalur tengah bebas)
+      { kind: 'train', lane: 0, d0: s + 515, d1: s + 515 + trainLength(2), cars: 2, hint: 'lane' },
+      { kind: 'train', lane: 2, d0: s + 515, d1: s + 515 + trainLength(2), cars: 2, hint: 'lane' },
+
+      // 13. Loncat (Palang Kayu Rendah) di semua jalur
+      { kind: 'low', lane: 0, d0: s + 570, d1: s + 570 + OB.low.depth, hint: 'jump' },
+      { kind: 'low', lane: 1, d0: s + 570, d1: s + 570 + OB.low.depth, hint: 'jump' },
+      { kind: 'low', lane: 2, d0: s + 570, d1: s + 570 + OB.low.depth, hint: 'jump' },
+
+      // 14. Nunduk (Plang Atas) di semua jalur
+      { kind: 'overhead', lane: 0, d0: s + 615, d1: s + 615 + OB.overhead.depth, hint: 'slide' },
+      { kind: 'overhead', lane: 1, d0: s + 615, d1: s + 615 + OB.overhead.depth, hint: 'slide' },
+      { kind: 'overhead', lane: 2, d0: s + 615, d1: s + 615 + OB.overhead.depth, hint: 'slide' },
+
+      // 15. Pindah Jalur (Kereta di jalur tengah & kanan, jalur kiri bebas)
+      { kind: 'train', lane: 1, d0: s + 660, d1: s + 660 + trainLength(2), cars: 2, hint: 'lane' },
+      { kind: 'train', lane: 2, d0: s + 660, d1: s + 660 + trainLength(2), cars: 2, hint: 'lane' },
     ];
 
     for (const sp of specs) this.sink.ob(sp);
@@ -247,8 +270,10 @@ export class Track {
     this.layCoins(s + 85, 25, null, 2);
     this.layCoins(s + 225, 25, null, 2);
     this.layCoins(s + 370, 25, null, 0);
+    this.layCoins(s + 510, 25, null, 1);
+    this.layCoins(s + 655, 25, null, 0);
 
-    this.frontier = s + 520;
+    this.frontier = s + 760;
   }
 
   private tutorialChunk() {

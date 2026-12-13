@@ -22,19 +22,24 @@ export const AUDITORI_QUESTIONS = [
   { id: 'a1',  targetKey: 'TRIANGLE', waitRange: [650, 1020] },
   { id: 'a2',  targetKey: 'CIRCLE',   waitRange: [660, 1050] },
   { id: 'a3',  targetKey: 'CROSS',    waitRange: [620, 980] },
-  { id: 'a4',  targetKey: 'SQUARE',   waitRange: [560, 920] },
-  { id: 'a5',  targetKey: 'CIRCLE',   waitRange: [520, 880] },
-  { id: 'a6',  targetKey: 'TRIANGLE', waitRange: [500, 850] },
-  { id: 'a7',  targetKey: 'CROSS',    waitRange: [460, 820] },
-  { id: 'a8',  targetKey: 'SQUARE',   waitRange: [420, 760] },
-  { id: 'a9',  targetKey: 'TRIANGLE', waitRange: [380, 720] },
-  { id: 'a10', targetKey: 'CIRCLE',   waitRange: [360, 700] },
+  { id: 'a4',  targetKey: 'SQUARE',   waitRange: [580, 940] },
+  { id: 'a5',  targetKey: 'CIRCLE',   waitRange: [560, 900] },
+  { id: 'a6',  targetKey: 'TRIANGLE', waitRange: [520, 860] },
+  { id: 'a7',  targetKey: 'CROSS',    waitRange: [500, 840] },
+  { id: 'a8',  targetKey: 'SQUARE',   waitRange: [480, 800] },
+  { id: 'a9',  targetKey: 'TRIANGLE', waitRange: [460, 780] },
+  { id: 'a10', targetKey: 'CIRCLE',   waitRange: [440, 760] },
+  { id: 'a11', targetKey: 'CROSS',    waitRange: [420, 740] },
+  { id: 'a12', targetKey: 'SQUARE',   waitRange: [400, 720] },
+  { id: 'a13', targetKey: 'TRIANGLE', waitRange: [380, 700] },
+  { id: 'a14', targetKey: 'CIRCLE',   waitRange: [360, 680] },
+  { id: 'a15', targetKey: 'CROSS',    waitRange: [360, 680] },
 ];
 
 export function buildAuditoriDeck() {
   return shuffleDeck(
     AUDITORI_QUESTIONS,
-    'stroop_soundburst_tidy_v15',
+    'stroop_soundburst_tidy_v16',
     (a, b) => a.targetKey === b.targetKey,
   ).map((q, idx) => {
     const [minW, maxW] = q.waitRange;
@@ -42,14 +47,14 @@ export function buildAuditoriDeck() {
     const others = SHAPE_KEYS.filter((k) => k !== q.targetKey);
     const decoyKey = others[cryptoRandInt(others.length)];
     const fakeKey = others[cryptoRandInt(others.length)];
-    const phaseMode = idx >= 7 ? 'HYPER' : idx >= 3 ? 'RUSH' : 'FOCUS';
+    const phaseMode = idx >= 10 ? 'HYPER' : idx >= 5 ? 'RUSH' : 'FOCUS';
     return {
       ...q,
       waitMs,
       decoyKey,
       fakeKey,
       phaseMode,
-      voiceRate: idx >= 7 ? 1.07 : idx >= 3 ? 1.04 : 1.0,
+      voiceRate: idx >= 10 ? 1.07 : idx >= 5 ? 1.04 : 1.0,
       voiceKey: TARGET_META[q.targetKey].voiceKey,
       get correctBtn() { return gamepadState.BTN[q.targetKey]; },
     };

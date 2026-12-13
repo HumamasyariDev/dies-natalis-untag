@@ -59,7 +59,7 @@
       </div>
       <span
         class="font-mono text-[11px] font-black bg-[#fde047] text-[#111113] px-2 py-0.5 rounded-full border border-[#111113] shadow-[1px_1px_0_#111113]">🎯
-        <span id="subway-targets">0</span>/10</span>
+        <span id="subway-targets">0</span>/15</span>
     </div>
     <div class="cam-box-viewport">
       <video id="webcam" class="cam-feed-box" playsinline muted autoplay></video>
@@ -158,7 +158,7 @@
                 JEBAKAN</span>
               <div id="intro-demo" class="flex flex-wrap items-center justify-center gap-1.5"></div>
             </div>
-            <button id="btn-test-voice" type="button" aria-label="Cek suara speaker"
+            <button id="btn-test-voice" type="button" aria-label="Tes suara speaker"
               class="hidden items-center gap-1.5 font-mono text-xs font-extrabold bg-[#fde047] hover:bg-[#fb923c] text-zinc-900 px-3.5 py-2 rounded-xl border-2 border-zinc-900 shadow-[3px_3px_0_#111113] transition-transform active:translate-y-0.5 cursor-pointer">
               <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -166,7 +166,7 @@
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
               </svg>
-              <span>Cek Suara</span>
+              <span>Tes Suara</span>
             </button>
           </div>
 
@@ -180,7 +180,7 @@
             <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="5 3 19 12 5 21 5 3"/>
             </svg>
-            <span>UJI COBA (DEMO)</span>
+            <span>MODE DEMO 3 SOAL</span>
           </button>
           <button id="btn-intro-start" type="button" class="cmd-pill group" title="Mulai Tes Resmi">
             <span class="flex items-center gap-2.5">
@@ -206,7 +206,7 @@
         <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
           <div id="stim-progress"
             class="font-mono text-xs md:text-sm font-bold tracking-[0.18em] uppercase bg-[#fde047] text-zinc-900 border-2 border-zinc-900 shadow-[2px_2px_0_#111113] rounded-full px-4 py-1">
-            SOAL 1 / 10</div>
+            SOAL 1 / 15</div>
           <div id="stim-rush"
             class="hidden font-mono text-xs md:text-sm font-black tracking-[0.15em] uppercase bg-red-600 text-white border-2 border-zinc-900 shadow-[2px_2px_0_#111113] rounded-full px-3.5 py-1 animate-pulse">
             ⚡ FINAL RUSH</div>
@@ -250,7 +250,7 @@
               <span id="id-card-serial" class="font-mono text-xs font-black bg-[#fde047] text-zinc-900 px-2.5 py-0.5 rounded-full border border-zinc-900 shadow-[1.5px_1.5px_0_#111113] shrink-0">#VAK-000</span>
             </div>
 
-            <!-- Card Body: Grid Foto & Tipografi Gaya Belajar -->
+            <!-- Card Body: Grid Foto & Tipografi Preferensi Belajar -->
             <div class="p-5 flex-1 grid sm:grid-cols-[165px_1fr] gap-5 items-start bg-white">
               <!-- Sisi Foto & Signature -->
               <div class="flex flex-col items-center gap-3 w-full shrink-0">
@@ -283,7 +283,7 @@
               <!-- Sisi Tipografi Dominan & Catatan Insight -->
               <div class="min-w-0 flex flex-col gap-2.5 justify-start">
                 <div>
-                  <span class="font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-zinc-400">Gaya Belajar Dominan</span>
+                  <span class="font-mono text-[10px] font-extrabold uppercase tracking-[0.16em] text-zinc-400">Preferensi Belajar Dominan #1</span>
                   <h1 id="res-style" class="res-style-headline mt-0.5" data-text="AUDITORI">AUDITORI</h1>
                   
                   <div class="mt-2 flex flex-wrap items-center gap-1.5">
@@ -318,7 +318,7 @@
 
                 <!-- Catatan Cara Belajar (Field Note Quote) -->
                 <div class="pt-2 border-t border-zinc-100">
-                  <span id="res-tip-title" class="font-mono text-[9px] font-extrabold uppercase tracking-wider text-zinc-500 block mb-1">Catatan Cara Belajar</span>
+                  <span id="res-tip-title" class="font-mono text-[9px] font-extrabold uppercase tracking-wider text-zinc-500 block mb-1">Rekomendasi Belajar (Siswa, Guru &amp; Orang Tua)</span>
                   <p id="res-tip" class="res-insight-quote"></p>
                 </div>
               </div>
@@ -348,20 +348,23 @@
               <!-- Bar Respons 3 Modalitas -->
               <div>
                 <div class="flex items-center justify-between mb-1.5 px-0.5">
-                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500">Breakdown Modalitas</span>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500">Urutan Preferensi (#1–#3)</span>
                   <span class="font-mono text-[9px] font-semibold text-zinc-400">Skor · Waktu · Akurasi</span>
                 </div>
                 <div id="res-bars" class="space-y-2 font-mono text-[11px]"></div>
               </div>
 
-              <!-- Info Metodologi Singkat & Rapi -->
+              <!-- Info Metodologi & Catatan Non-Klinis -->
               <div class="p-3 rounded-xl bg-[#faf8f5] border-2 border-zinc-900 shadow-[2px_2px_0_#111113]">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="font-mono text-[10px] font-black uppercase tracking-wider text-zinc-900">Indeks Stroop V-A-K</span>
-                  <span class="font-mono text-[9px] font-bold text-zinc-500">Dies Natalis 2026</span>
+                  <span class="font-mono text-[10px] font-black uppercase tracking-wider text-zinc-900">Indeks BIS 50/50 · V-A-K</span>
+                  <span class="font-mono text-[9px] font-bold text-zinc-500">NEC 6 · 2026</span>
                 </div>
                 <p class="font-sans text-[11px] font-semibold text-zinc-600 leading-relaxed">
-                  Skor dihitung dari integrasi waktu reaksi (50%) dan akurasi (50%) saat menghadapi distraksi sensorik bertingkat.
+                  Skor menggabungkan 50% kecepatan reaksi dan 50% akurasi (penalti salah tekan 0,75x).
+                </p>
+                <p class="font-mono text-[10px] font-bold text-red-700 mt-1.5 pt-1.5 border-t border-zinc-200 leading-snug">
+                  Pemetaan awal preferensi belajar, bukan tes psikologi baku atau diagnosis klinis.
                 </p>
               </div>
 
@@ -396,9 +399,9 @@
 
       <div id="reset-hint" class="absolute bottom-2 inset-x-0 flex justify-center px-4 pointer-events-none">
         <p class="calib-card font-mono text-[11px] text-zinc-900 font-bold px-4 py-1 flex items-center gap-2">
-          <span>Geser tangan kiri ke kanan untuk mengulang</span>
+          <span>Kartu hasil tersimpan di layar</span>
           <span class="text-zinc-400">·</span>
-          <span id="reset-lock" class="text-[#dc2626] font-extrabold"></span>
+          <span id="reset-lock" class="text-[#dc2626] font-extrabold">Klik tombol PESERTA BARU untuk memulai sesi berikutnya</span>
         </p>
       </div>
     </section>
@@ -409,7 +412,7 @@
   <div id="beatpose-wrap"
     class="fixed inset-0 z-[22] bg-[#2f6fb8] opacity-0 pointer-events-none invisible transition-opacity duration-200">
     <iframe id="beatpose-frame" class="w-full h-full border-0"
-      src="subway-surfers/dist/index.html?assessment=1&v=112"></iframe>
+      src="subway-surfers/dist/index.html?assessment=1&v=113"></iframe>
   </div>
 
   <!-- POP-UP STAGE CLEAR (REKAP BABAK) -->
@@ -437,12 +440,36 @@
       </div>
 
       <p id="sc-note"
-        class="mt-5 text-sm md:text-base font-medium text-zinc-700 bg-amber-50 border-2 border-zinc-900 rounded-xl px-4 py-3">
+        class="mt-4 text-sm md:text-base font-medium text-zinc-700 bg-amber-50 border-2 border-zinc-900 rounded-xl px-4 py-3">
       </p>
 
+      <!-- Pengaman Audio Khusus Sebelum Uji Auditori -->
+      <div id="sc-audio-check"
+        class="hidden mt-3 bg-sky-50 border-2 border-zinc-900 rounded-xl px-4 py-3 text-left flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="font-mono text-[10px] font-black uppercase tracking-wider text-sky-900">Pengaman Audio</p>
+          <p id="sc-audio-status" class="text-xs font-bold text-zinc-700 mt-0.5">Gunakan headset/speaker dengan volume nyaman.</p>
+        </div>
+        <button id="btn-stage-test-audio" type="button"
+          class="shrink-0 inline-flex items-center gap-1.5 font-mono text-xs font-black bg-[#fde047] hover:bg-[#fbbf24] text-zinc-900 px-3.5 py-2 rounded-xl border-2 border-zinc-900 shadow-[2.5px_2.5px_0_#111113] active:translate-y-0.5 cursor-pointer">
+          <span>🔊 Tes Suara</span>
+        </button>
+      </div>
+
+      <!-- Jeda Istirahat Otomatis 7 Detik (Anti Lelah) -->
+      <div id="sc-rest-wrap" class="hidden mt-4 text-left">
+        <div class="flex items-center justify-between font-mono text-[11px] font-bold text-zinc-700 mb-1">
+          <span>Jeda Istirahat · Lanjut otomatis dalam</span>
+          <span id="sc-rest-sec" class="text-[#dc2626] font-black tabular-nums">7 detik</span>
+        </div>
+        <div class="h-2.5 w-full bg-zinc-200 border-2 border-zinc-900 rounded-full overflow-hidden">
+          <div id="sc-rest-bar" class="h-full bg-[#0284c7] transition-all duration-100" style="width:100%"></div>
+        </div>
+      </div>
+
       <button id="btn-stage-next" type="button"
-        class="mt-6 w-full font-display font-black text-base md:text-lg bg-[#fde047] hover:bg-yellow-300 active:translate-y-0.5 text-zinc-900 border-[3px] border-zinc-900 shadow-[4px_4px_0_#111113] rounded-xl py-3.5 px-5 transition cursor-pointer">
-        LANJUT →
+        class="mt-5 w-full font-display font-black text-base md:text-lg bg-[#fde047] hover:bg-yellow-300 active:translate-y-0.5 text-zinc-900 border-[3px] border-zinc-900 shadow-[4px_4px_0_#111113] rounded-xl py-3.5 px-5 transition cursor-pointer">
+        LANJUT SEKARANG →
       </button>
       <p class="font-mono text-[11px] text-zinc-500 font-semibold mt-3">Tekan START / ✕ di stik PS3 atau klik tombol</p>
     </div>
@@ -508,7 +535,7 @@
   </div>
 
   <script src="js/html2canvas.min.js"></script>
-  <script type="module" src="js/game-main.js?v=143"></script>
+  <script type="module" src="js/game-main.js?v=144"></script>
 </body>
 
 </html>

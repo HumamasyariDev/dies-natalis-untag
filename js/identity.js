@@ -500,7 +500,7 @@ export async function exportIdCardPng({ identity, win, rt, scores, accuracy, qrC
 
   ctx.fillStyle = '#52525b';
   ctx.font = '700 20px "JetBrains Mono", monospace';
-  ctx.fillText('GAYA BELAJAR DOMINAN', rx, py + 34);
+  ctx.fillText('PREFERENSI BELAJAR DOMINAN #1', rx, py + 34);
 
   // Big Headline (auto-fit maxWidth agar kata panjang seperti KINESTETIK tidak pernah terpotong)
   const titleFontSize = info.label.length >= 9 ? 54 : 68;
@@ -524,20 +524,20 @@ export async function exportIdCardPng({ identity, win, rt, scores, accuracy, qrC
   ctx.font = '800 21px "JetBrains Mono", monospace';
   ctx.fillText(`⚡ ${arch.title}`, rx + 20, py + 162);
 
-  // Tip box
+  // Tip box (Rekomendasi Praktis untuk Siswa, Guru & Orang Tua)
   ctx.fillStyle = '#faf8f2';
-  roundRectPath(ctx, rx, py + 202, rw, 124, 18);
+  roundRectPath(ctx, rx, py + 196, rw, 140, 18);
   ctx.fill();
   ctx.strokeStyle = '#111113';
   ctx.lineWidth = 3.5;
   ctx.stroke();
   ctx.fillStyle = '#18181b';
-  ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-  wrapText(ctx, info.tip, rx + 20, py + 240, rw - 40, 32);
+  ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+  wrapText(ctx, info.tip, rx + 18, py + 226, rw - 36, 25);
 
   // Air Signature Box
   ctx.fillStyle = '#ffffff';
-  roundRectPath(ctx, rx, py + 348, rw, 156, 18);
+  roundRectPath(ctx, rx, py + 352, rw, 152, 18);
   ctx.fill();
   ctx.strokeStyle = '#111113';
   ctx.lineWidth = 3.5;
@@ -545,46 +545,51 @@ export async function exportIdCardPng({ identity, win, rt, scores, accuracy, qrC
 
   ctx.fillStyle = '#71717a';
   ctx.font = '700 16px "JetBrains Mono", monospace';
-  ctx.fillText('TANDA TANGAN UDARA (AIR SIGNATURE)', rx + 18, py + 378);
+  ctx.fillText('TANDA TANGAN UDARA', rx + 18, py + 382);
 
   if (sigImg) {
-    ctx.drawImage(sigImg, rx + 18, py + 384, rw - 36, 108);
+    ctx.drawImage(sigImg, rx + 18, py + 388, rw - 36, 104);
   } else {
     ctx.fillStyle = '#a1a1aa';
     ctx.font = '700 18px "JetBrains Mono", monospace';
-    ctx.fillText('Terverifikasi Kamera AI', rx + 18, py + 448);
+    ctx.fillText('Terverifikasi Kamera AI', rx + 18, py + 450);
   }
 
-  // 6. Balanced Integration Score (BIS) Performance Bars
-  const by = py + ph + 94;
+  // 6. Balanced Integration Score (BIS) Performance Bars — Diurutkan Dominan ke-1, ke-2, ke-3
+  const by = py + ph + 90;
   ctx.fillStyle = '#111113';
-  ctx.font = '800 19px "JetBrains Mono", monospace';
-  ctx.fillText('BALANCED INTEGRATION SCORE (KECEPATAN + AKURASI)', px, by);
+  ctx.font = '800 18px "JetBrains Mono", monospace';
+  ctx.fillText('URUTAN PREFERENSI BELAJAR · SKOR BIS (50% KECEPATAN + 50% AKURASI)', px, by);
 
   const keys = ['visual', 'auditori', 'kinestetik'];
   const minRt = Math.min(...keys.map((k) => Math.max(1, rt[k] || 500)));
+  const scoredKeys = keys.map((k) => ({
+    k,
+    val: rt[k] || 0,
+    sc: scores && scores[k] != null ? scores[k] : Math.round(Math.min(1, minRt / Math.max(rt[k] || 1, 1)) * 100),
+  })).sort((a, b) => (b.sc - a.sc) || (a.val - b.val));
+
   const barAreaW = cw - 300;
 
-  keys.forEach((k, idx) => {
-    const rowY = by + 34 + idx * 66;
+  scoredKeys.forEach(({ k, val, sc }, idx) => {
+    const rowY = by + 32 + idx * 62;
     const s = STYLE_INFO[k];
-    const val = rt[k] || 0;
-    const sc = scores && scores[k] != null ? scores[k] : Math.round(Math.min(1, minRt / Math.max(val, 1)) * 100);
     const ac = accuracy && accuracy[k] != null ? ` · ${accuracy[k]}%` : '';
     const pct = Math.max(0.08, Math.min(1, sc / 100));
+    const rankTag = idx === 0 ? '#1 DOMINAN · ' : `#${idx + 1} · `;
 
-    ctx.fillStyle = k === win ? s.color : '#52525b';
-    ctx.font = '800 22px "JetBrains Mono", monospace';
-    ctx.fillText(`${k === win ? '▶ ' : ''}${s.label}`, px, rowY + 20);
+    ctx.fillStyle = idx === 0 ? s.color : '#52525b';
+    ctx.font = '800 20px "JetBrains Mono", monospace';
+    ctx.fillText(`${rankTag}${s.label}`, px, rowY + 19);
 
     ctx.fillStyle = '#111113';
     ctx.textAlign = 'right';
-    ctx.fillText(`${sc}/100 (${val}ms${ac})`, px + barAreaW, rowY + 20);
+    ctx.fillText(`${sc}/100 (${val}ms${ac})`, px + barAreaW, rowY + 19);
     ctx.textAlign = 'left';
 
     // Track
     ctx.fillStyle = '#e4e4e7';
-    roundRectPath(ctx, px, rowY + 30, barAreaW, 20, 10);
+    roundRectPath(ctx, px, rowY + 28, barAreaW, 18, 9);
     ctx.fill();
     ctx.strokeStyle = '#111113';
     ctx.lineWidth = 2.5;
@@ -592,7 +597,7 @@ export async function exportIdCardPng({ identity, win, rt, scores, accuracy, qrC
 
     // Fill
     ctx.fillStyle = s.color;
-    roundRectPath(ctx, px, rowY + 30, Math.max(24, barAreaW * pct), 20, 10);
+    roundRectPath(ctx, px, rowY + 28, Math.max(24, barAreaW * pct), 18, 9);
     ctx.fill();
   });
 
@@ -654,10 +659,14 @@ export async function exportIdCardPng({ identity, win, rt, scores, accuracy, qrC
   ctx.fillText('OFFICIAL CERTIFIED', centerX, sy + sealSize + 2);
   ctx.restore();
 
-  // Footer meta inside card
+  // Catatan Disclaimer Resmi + Footer meta inside card
+  ctx.fillStyle = '#71717a';
+  ctx.font = '700 14px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Catatan: Pemetaan awal preferensi belajar, bukan tes psikologi baku atau diagnosis klinis.', px, cy + ch - 48);
+
   ctx.fillStyle = '#52525b';
-  ctx.font = '700 16px "JetBrains Mono", monospace';
-  ctx.fillText(`TERBIT: ${stampDate} · LAB PSIKOLOGI KOGNITIF UNTAG SURABAYA`, px, cy + ch - 26);
+  ctx.font = '700 15px "JetBrains Mono", monospace';
+  ctx.fillText(`TERBIT: ${stampDate} · STROOP'S PARADOX · UNTAG SURABAYA`, px, cy + ch - 22);
 
   // Trigger download
   const link = document.createElement('a');

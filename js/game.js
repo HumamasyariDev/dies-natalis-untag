@@ -480,9 +480,9 @@ function getQuestionLimitMs(qIndex, key = state.current) {
 
   if (key === 'auditori') {
 
-    if (qIndex < 3) return 3100;
+    if (qIndex < 5) return 3100;
 
-    if (qIndex < 7) return 2400;
+    if (qIndex < 10) return 2400;
 
     return 2000;
 
@@ -494,8 +494,8 @@ function getQuestionLimitMs(qIndex, key = state.current) {
 
   }
 
-  if (qIndex < 3) return 3200;
-  if (qIndex < 6) return 2500;
+  if (qIndex < 5) return 3200;
+  if (qIndex < 10) return 2500;
   return 1900;
 }
 
@@ -815,7 +815,7 @@ function presentStimulus() {
 
     state.kinFreezeActive = false;
 
-    setFeedback(`🏃 Hindari 10 Rintangan! ⬆ Loncat · ⬇ Nunduk · ⬅ Kiri · ➡ Kanan`, '#22c55e');
+    setFeedback(`🏃 Hindari 15 Rintangan! ⬆ Loncat · ⬇ Nunduk · ⬅ Kiri · ➡ Kanan`, '#22c55e');
 
     markOnset(now());
 
@@ -1155,29 +1155,29 @@ function showStageClear(key, avgRt) {
 
   const stageLabels = {
 
-    visual: '02 VISUAL · SELESAI',
+    visual: '02 VISUAL (WARNA VS. KATA) · SELESAI',
 
     auditori: '03 AUDITORI · SELESAI',
 
-    kinestetik: '04 KINESTETIK · SUBWAY SURFERS TUNTAS',
+    kinestetik: '04 PELARI 3D POSE · TUNTAS',
 
   };
 
   const nextNotes = {
 
-    visual: 'Siapkan telingamu! Babak berikutnya: 03 AUDITORI (Dengar suara, abaikan teks layar).',
+    visual: 'Jeda istirahat 7 detik. Babak berikutnya: 03 UJI AUDITORI — dengar suara bentuk dan abaikan gambar di layar.',
 
-    auditori: 'Mundur 1.5 - 2 meter di depan kamera untuk babak 04 KINESTETIK (Subway Surfers 3D).',
+    auditori: 'Jeda istirahat 7 detik. Mundur 1,5–2 meter di depan kamera untuk babak 04 PELARI 3D POSE (15 rintangan dalam 60 detik).',
 
-    kinestetik: `Tantangan lintasan tuntas! ${state.kinClearedCount}/10 rintangan berhasil dihindari dengan skor ${state.kinScore} PTS!`,
+    kinestetik: `Tantangan lintasan tuntas! ${state.kinClearedCount}/15 rintangan berhasil dihindari dengan skor ${state.kinScore} PTS!`,
 
   };
 
   const nextButtons = {
 
-    visual: 'LANJUT KE 03 AUDITORI →',
+    visual: 'LANJUT SEKARANG →',
 
-    auditori: 'LANJUT KE 04 KINESTETIK →',
+    auditori: 'LANJUT SEKARANG →',
 
     kinestetik: 'LIHAT HASIL ANALISIS →',
 
@@ -1185,15 +1185,15 @@ function showStageClear(key, avgRt) {
 
   const tier = key === 'kinestetik'
 
-    ? state.kinClearedCount >= 9
+    ? state.kinClearedCount >= 13
 
       ? '🌟 SSS-RANK · SUBWAY MASTER'
 
-      : state.kinClearedCount >= 7
+      : state.kinClearedCount >= 10
 
         ? '⚡ S-RANK · SPEED RUNNER'
 
-        : state.kinClearedCount >= 5
+        : state.kinClearedCount >= 7
 
           ? '🎯 A-RANK · ACTIVE RUNNER'
 
@@ -1215,15 +1215,50 @@ function showStageClear(key, avgRt) {
 
   if ($('sc-tier')) $('sc-tier').textContent = tier;
 
-  if ($('sc-avg')) $('sc-avg').textContent = key === 'kinestetik' ? `${state.kinClearedCount}/10 Target (${avgRt} ms)` : `${avgRt} ms`;
+  if ($('sc-avg')) $('sc-avg').textContent = key === 'kinestetik' ? `${state.kinClearedCount}/15 Target (${avgRt} ms)` : `${avgRt} ms`;
 
   if ($('sc-err')) $('sc-err').textContent = key === 'kinestetik' ? `${state.kinScore} PTS · ${state.errors.kinestetik || 0} Tabrakan` : (errs === 0 ? '0 (Sempurna)' : `${errs} salah`);
 
   if ($('sc-note')) $('sc-note').textContent = nextNotes[key] || '';
 
-  if ($('btn-stage-next')) $('btn-stage-next').textContent = nextButtons[key] || 'LANJUT →';
+  if ($('btn-stage-next')) $('btn-stage-next').textContent = nextButtons[key] || 'LANJUT SEKARANG →';
 
+  // Pengaman Audio sebelum Uji Auditori
+  const audioCheckEl = $('sc-audio-check');
+  if (audioCheckEl) {
+    audioCheckEl.classList.toggle('hidden', key !== 'visual');
+    const statusEl = $('sc-audio-status');
+    if (statusEl) statusEl.textContent = 'Gunakan headset/speaker dengan volume nyaman.';
+  }
 
+  // Jeda Istirahat Otomatis 7 detik di antara Visual -> Auditori -> Pelari 3D Pose
+  clearStageRestTimer();
+  const restWrap = $('sc-rest-wrap');
+  const restSecEl = $('sc-rest-sec');
+  const restBarEl = $('sc-rest-bar');
+  if (key === 'visual' || key === 'auditori') {
+    if (restWrap) restWrap.classList.remove('hidden');
+    const totalMs = 7000;
+    const startedAt = now();
+    if (restSecEl) restSecEl.textContent = '7 detik';
+    if (restBarEl) restBarEl.style.width = '100%';
+    stageRestTimer = setInterval(() => {
+      if (state.phase !== 'stage-clear') {
+        clearStageRestTimer();
+        return;
+      }
+      const leftMs = Math.max(0, totalMs - (now() - startedAt));
+      const sec = Math.ceil(leftMs / 1000);
+      if (restSecEl) restSecEl.textContent = `${sec} detik`;
+      if (restBarEl) restBarEl.style.width = `${((leftMs / totalMs) * 100).toFixed(1)}%`;
+      if (leftMs <= 0) {
+        clearStageRestTimer();
+        advanceFromStageClear();
+      }
+    }, 100);
+  } else if (restWrap) {
+    restWrap.classList.add('hidden');
+  }
 
   $('stage-clear-modal')?.classList.remove('hidden');
 
@@ -1233,9 +1268,19 @@ function showStageClear(key, avgRt) {
 
 
 
+let stageRestTimer = null;
+function clearStageRestTimer() {
+  if (stageRestTimer) {
+    clearInterval(stageRestTimer);
+    stageRestTimer = null;
+  }
+}
+
 export function advanceFromStageClear() {
 
   if (state.phase !== 'stage-clear') return;
+
+  clearStageRestTimer();
 
   $('stage-clear-modal')?.classList.add('hidden');
 
@@ -1371,7 +1416,7 @@ window.addEventListener('message', (ev) => {
 
     state.kinScore = score || 0;
 
-    state.kinClearedCount = clearedCount ?? Math.max(0, 10 - (errors || 0));
+    state.kinClearedCount = clearedCount ?? Math.max(0, 15 - (errors || 0));
 
     const finalRt = state.trialRts.length ? computeRobustRt(state.trialRts) : (avgRt || 560);
 
@@ -1572,7 +1617,7 @@ export function onSwipe(s) {
 
   if (state.phase === 'fixation') { prematureResponse(); return; }
 
-  if (state.phase === 'result' && s.dir === 'right' && now() >= state.resetUnlockAt) resetGame();
+  // Layar hasil tidak otomatis kembali ke awal lewat swipe; wajib klik tombol PESERTA BARU secara manual.
 
 }
 
@@ -1582,11 +1627,11 @@ export function onSwipe(s) {
 
 const VAK_NORMS = {
 
-  visual: { meanRt: 900, sdRt: 350, trials: 10 },
+  visual: { meanRt: 900, sdRt: 350, trials: 15 },
 
-  auditori: { meanRt: 1050, sdRt: 380, trials: 10 }, // kompensasi durasi artikulasi suara ~250-350ms
+  auditori: { meanRt: 1050, sdRt: 380, trials: 15 }, // kompensasi durasi artikulasi suara ~250-350ms
 
-  kinestetik: { meanRt: 560, sdRt: 200, trials: 10 }, // jendela reaksi rintangan 3D Subway
+  kinestetik: { meanRt: 560, sdRt: 200, trials: 15 }, // jendela reaksi 15 rintangan 3D Pose
 
 };
 
@@ -1809,9 +1854,16 @@ export function showResult({ shared = false, forcedWin = null, forcedScores = nu
 
   if ($("res-fastest-pill")) $("res-fastest-pill").textContent = `SKOR BIS ${scores[win]}/100`;
 
-  $("res-bars").innerHTML = ORDER.map((k) => {
+  const rankedOrder = [...ORDER].sort((a, b) => {
+    const diff = (scores[b] ?? 0) - (scores[a] ?? 0);
+    if (diff !== 0) return diff;
+    return (rt[a] ?? Infinity) - (rt[b] ?? Infinity);
+  });
+
+  $("res-bars").innerHTML = rankedOrder.map((k, rankIdx) => {
     const s = STYLE_INFO[k];
-    const isWin = k === win;
+    const isWin = rankIdx === 0;
+    const rankLabel = rankIdx === 0 ? '#1 DOMINAN' : rankIdx === 1 ? '#2' : '#3';
     const detail = shared
       ? `${rt[k]} ms`
       : `${rt[k]} ms · ${acc[k]}% akurat`;
@@ -1819,7 +1871,7 @@ export function showResult({ shared = false, forcedWin = null, forcedScores = nu
       <div class="res-bar-row ${isWin ? "is-win" : ""}">
         <div class="flex justify-between items-center mb-1.5 ${isWin ? "font-black text-zinc-900" : "font-bold text-zinc-600"}">
           <span class="flex items-center gap-1.5" style="${isWin ? `color:${s.color}` : ""}">
-            ${isWin ? '<span class="text-xs">▶</span>' : ''}
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-black border border-zinc-900 ${isWin ? "bg-[#fde047] text-zinc-900" : "bg-zinc-100 text-zinc-700"}">${rankLabel}</span>
             <span>${s.label}</span>
           </span>
           <span class="tabular-nums font-mono text-xs font-bold text-zinc-900">
@@ -1828,9 +1880,9 @@ export function showResult({ shared = false, forcedWin = null, forcedScores = nu
           </span>
         </div>
         <div class="bar-track"><div class="bar-fill" data-w="${scores[k]}"
-             style="background:${s.color};opacity:${isWin ? 1 : 0.55}; width:0%"></div></div>
+             style="background:${s.color};opacity:${isWin ? 1 : 0.6}; width:0%"></div></div>
       </div>`;
-  }).join("") + '<p class="text-[9px] text-zinc-400 font-bold uppercase tracking-wider pt-1.5 px-0.5">Balanced Integration Score (50% Kecepatan + 50% Akurasi)</p>';
+  }).join("") + '<p class="text-[9px] text-zinc-400 font-bold uppercase tracking-wider pt-1.5 px-0.5">Urutan Dominan ke-1 s.d. ke-3 · Skor BIS 50/50 (50% Kecepatan + 50% Akurasi)</p>';
 
   requestAnimationFrame(() => requestAnimationFrame(() => {
     document.querySelectorAll(".bar-fill").forEach((b) => { b.style.width = `${b.dataset.w}%`; });
@@ -1848,7 +1900,7 @@ export function showResult({ shared = false, forcedWin = null, forcedScores = nu
   if (!shared) {
     sfx.fanfare();
     state.resetUnlockAt = now() + CONFIG.resetLockMs;
-    state.autoResetAt = now() + CONFIG.autoResetMs;
+    state.autoResetAt = Infinity;
   }
 }
 function buildQrPayload(win) {
@@ -1922,11 +1974,9 @@ if (typeof window !== 'undefined') {
 
 export function tickResult() {
 
-  const left = state.resetUnlockAt - now();
-
-  $('reset-lock').textContent = left > 0 ? `reset aktif dalam ${(left / 1000).toFixed(1)}s` : 'atau tekan START di controller';
-
-  if (now() > state.autoResetAt) resetGame();
+  if ($('reset-lock')) {
+    $('reset-lock').textContent = 'Klik tombol PESERTA BARU untuk memulai sesi berikutnya';
+  }
 
 }
 
@@ -1966,6 +2016,8 @@ export function showSharedResult(qs) {
 export function skipCurrentTest() {
 
   if (!CONFIG.debugKeys) return;
+
+  clearStageRestTimer();
 
   abortPending();
 
@@ -2020,6 +2072,8 @@ export function skipCurrentTest() {
 
 
 export function resetGame() {
+
+  clearStageRestTimer();
 
   abortPending();
 

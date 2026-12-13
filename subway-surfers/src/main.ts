@@ -134,7 +134,7 @@ async function main() {
   // ─── ASSESSMENT LOGIC FOR KINESTETIK ASSESSMENT (10 OBSTACLES) ───
   let assessmentActive = false;
   let evaluatedTrials = 0;
-  const TARGET_TRIALS = 10;
+  const TARGET_TRIALS = 15;
   interface TrialRecord {
     id: number;
     kind: string;
@@ -160,16 +160,21 @@ async function main() {
 
   function initAssessmentTargets() {
     assessmentTargets = [
-      { trial: 1, d: 40, kind: 'jump', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 2, d: 85, kind: 'slide', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 3, d: 130, kind: 'dodge', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 4, d: 180, kind: 'jump', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 5, d: 225, kind: 'slide', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 6, d: 270, kind: 'dodge', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 7, d: 325, kind: 'jump', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 8, d: 370, kind: 'slide', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 9, d: 415, kind: 'dodge', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
-      { trial: 10, d: 465, kind: 'jump', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 1,  d: 40,  kind: 'jump',  evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 2,  d: 85,  kind: 'slide', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 3,  d: 130, kind: 'dodge', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 4,  d: 180, kind: 'jump',  evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 5,  d: 225, kind: 'slide', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 6,  d: 270, kind: 'dodge', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 7,  d: 325, kind: 'jump',  evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 8,  d: 370, kind: 'slide', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 9,  d: 415, kind: 'dodge', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 10, d: 465, kind: 'jump',  evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 11, d: 510, kind: 'slide', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 12, d: 555, kind: 'dodge', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 13, d: 610, kind: 'jump',  evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 14, d: 655, kind: 'slide', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
+      { trial: 15, d: 700, kind: 'dodge', evaluated: false, hit: false, reacted: false, reactionTime: 0, onset: 0 },
     ];
   }
 
@@ -211,7 +216,7 @@ async function main() {
     
     notifyProgress();
     ui.show('play');
-    ui.toast('KINESTETIK: 10 TARGET!', 2000);
+    ui.toast('KINESTETIK: 15 TARGET!', 2000);
   }
 
   function reportAssessmentComplete() {

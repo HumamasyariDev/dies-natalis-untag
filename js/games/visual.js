@@ -12,6 +12,11 @@ export const VISUAL_QUESTIONS = [
   { id: 'v8',  word: 'PINK',  trapBtnKey: 'SQUARE',   inkColor: '#ef4444', inkLabel: 'MERAH', correctBtnKey: 'CIRCLE' },
   { id: 'v9',  word: 'HIJAU', trapBtnKey: 'TRIANGLE', inkColor: '#2563eb', inkLabel: 'BIRU',  correctBtnKey: 'CROSS' },
   { id: 'v10', word: 'BIRU',  trapBtnKey: 'CROSS',    inkColor: '#16a34a', inkLabel: 'HIJAU', correctBtnKey: 'TRIANGLE' },
+  { id: 'v11', word: 'MERAH', trapBtnKey: 'CIRCLE',   inkColor: '#db2777', inkLabel: 'PINK',  correctBtnKey: 'SQUARE' },
+  { id: 'v12', word: 'BIRU',  trapBtnKey: 'CROSS',    inkColor: '#ef4444', inkLabel: 'MERAH', correctBtnKey: 'CIRCLE' },
+  { id: 'v13', word: 'HIJAU', trapBtnKey: 'TRIANGLE', inkColor: '#db2777', inkLabel: 'PINK',  correctBtnKey: 'SQUARE' },
+  { id: 'v14', word: 'PINK',  trapBtnKey: 'SQUARE',   inkColor: '#2563eb', inkLabel: 'BIRU',  correctBtnKey: 'CROSS' },
+  { id: 'v15', word: 'MERAH', trapBtnKey: 'CIRCLE',   inkColor: '#16a34a', inkLabel: 'HIJAU', correctBtnKey: 'TRIANGLE' },
 ];
 
 export function buildVisualDeck() {
