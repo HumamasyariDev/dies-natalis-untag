@@ -131,10 +131,10 @@
       width: 100%;
       height: 100%;
       padding:
-        max(4px, env(safe-area-inset-top))
-        max(12px, env(safe-area-inset-right))
-        max(6px, env(safe-area-inset-bottom))
-        max(12px, env(safe-area-inset-left));
+        max(2px, env(safe-area-inset-top))
+        max(4px, env(safe-area-inset-right))
+        max(4px, env(safe-area-inset-bottom))
+        max(4px, env(safe-area-inset-left));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -148,7 +148,7 @@
     .top-bar {
       width: 100%;
       max-width: 960px;
-      height: 32px;
+      height: 26px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -252,9 +252,9 @@
 
     .ds3-chassis {
       position: relative;
-      aspect-ratio: 940 / 400;
-      width: min(96vw, calc((100dvh - 46px) * 2.35));
-      max-height: calc(100dvh - 46px);
+      aspect-ratio: 864 / 366;
+      width: min(99vw, calc((100dvh - 30px) * 2.3607));
+      max-height: calc(100dvh - 30px);
       container-type: inline-size;
       user-select: none;
     }
@@ -272,10 +272,10 @@
     /* ===== LEFT: TIGHT 4-PIECE PLAYSTATION D-PAD ===== */
     .dpad-cluster {
       position: absolute;
-      left: 20.745%;
-      top: 47.5%;
-      width: 18.62%;
-      height: 43.75%;
+      left: 18.171%;
+      top: 45.355%;
+      width: 21.3%;
+      height: 50.27%;
       transform: translate(-50%, -50%);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -355,7 +355,7 @@
     .led-row {
       position: absolute;
       left: 50%;
-      top: 20.5%;
+      top: 15.85%;
       transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
@@ -397,7 +397,7 @@
     .ds3-silkscreen {
       position: absolute;
       left: 50%;
-      top: 28.4%;
+      top: 24.32%;
       transform: translate(-50%, -50%);
       font-size: clamp(6px, 0.85cqw, 9px);
       font-weight: 700;
@@ -410,12 +410,12 @@
     .mid-row {
       position: absolute;
       left: 50%;
-      top: 39.8%;
+      top: 36.2%;
       transform: translate(-50%, -50%);
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 5.2cqw;
+      gap: 5.4cqw;
     }
 
     .mid-slot {
@@ -432,6 +432,12 @@
       letter-spacing: 0.14em;
       color: rgba(255, 255, 255, 0.46);
       line-height: 1;
+    }
+
+    .mid-slot .start-label {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: clamp(7px, 0.95cqw, 10px);
     }
 
     .select-btn {
@@ -451,10 +457,10 @@
 
     .start-btn {
       position: relative;
-      width: 3.4cqw;
-      min-width: 24px;
-      height: 1.75cqw;
-      min-height: 12px;
+      width: 4.6cqw;
+      min-width: 30px;
+      height: 2.4cqw;
+      min-height: 16px;
       padding: 0;
       border: none;
       background: transparent;
@@ -477,7 +483,7 @@
       height: 100%;
       display: block;
       overflow: visible;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8));
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.28)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
     }
 
     .start-btn.pressed,
@@ -490,10 +496,10 @@
     .ps-home {
       position: absolute;
       left: 50%;
-      top: 56.5%;
+      top: 54.64%;
       transform: translate(-50%, -50%);
-      width: 5.5cqw;
-      height: 5.5cqw;
+      width: 6.2cqw;
+      height: 6.2cqw;
       min-width: 32px;
       min-height: 32px;
       border-radius: 50%;
@@ -528,10 +534,10 @@
     /* ===== RIGHT: PIANO-BLACK CONVEX FACE BUTTONS ===== */
     .face-cluster {
       position: absolute;
-      left: 79.255%;
-      top: 47.5%;
-      width: 20.21%;
-      height: 47.5%;
+      left: 81.829%;
+      top: 45.355%;
+      width: 22.69%;
+      height: 53.55%;
       transform: translate(-50%, -50%);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -700,7 +706,7 @@
     <main class="pad-viewport">
       <div class="ds3-chassis" role="group" aria-label="DualShock 3 Virtual Controller">
         <!-- Authentic Contoured DualShock 3 Silhouette SVG -->
-        <svg class="ds3-svg-body" viewBox="0 0 940 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <svg class="ds3-svg-body" viewBox="38 24 864 366" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             <linearGradient id="shellGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#2c303a" />
@@ -894,16 +900,16 @@
               <svg viewBox="0 0 36 18" aria-hidden="true">
                 <defs>
                   <linearGradient id="startGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#484d5b" />
-                    <stop offset="55%" stop-color="#272a34" />
-                    <stop offset="100%" stop-color="#171920" />
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="55%" stop-color="#e2e8f0" />
+                    <stop offset="100%" stop-color="#94a3b8" />
                   </linearGradient>
                 </defs>
                 <path d="M 2,2.4 Q 2,1 4,1.6 L 33,8 Q 35,9 33,10 L 4,16.4 Q 2,17 2,15.6 Z"
-                      fill="url(#startGrad)" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-linejoin="round" />
+                      fill="url(#startGrad)" stroke="rgba(255,255,255,0.9)" stroke-width="1" stroke-linejoin="round" />
               </svg>
             </button>
-            <span>START</span>
+            <span class="start-label">START</span>
           </div>
         </div>
 
