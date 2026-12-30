@@ -14,16 +14,16 @@
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --obsidian: #090a0e;
-      --plate-hi: #242730;
-      --plate-mid: #16181f;
-      --plate-lo: #0d0e13;
-      --bevel: rgba(255, 255, 255, 0.08);
-      --green: #22c55e;
-      --red: #ef4444;
-      --blue: #3b82f6;
-      --pink: #ec4899;
-      --gold: #facc15;
+      --bg-stage: #0a0b0e;
+      --ink: #f4f4f5;
+      --muted: #9ca3af;
+      --tri: #34d399;
+      --cir: #f87171;
+      --crs: #60a5fa;
+      --sq: #f472b6;
+      --ok: #22c55e;
+      --warn: #eab308;
+      --err: #ef4444;
     }
 
     * {
@@ -39,13 +39,13 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: var(--obsidian);
-      color: #f4f4f5;
+      background: var(--bg-stage);
+      color: var(--ink);
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       touch-action: manipulation;
     }
 
-    /* ===== REFINED PORTRAIT GATE ===== */
+    /* ===== PORTRAIT GATE ===== */
     #rotate-overlay {
       display: none;
       position: fixed;
@@ -53,54 +53,54 @@
       z-index: 90;
       padding: 32px 24px;
       background:
-        radial-gradient(circle at 50% 34%, rgba(56, 61, 78, 0.28) 0%, transparent 56%),
-        #090a0e;
+        radial-gradient(circle at 50% 36%, rgba(42, 46, 58, 0.34) 0%, transparent 58%),
+        var(--bg-stage);
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     .rotate-ring {
-      width: 92px;
-      height: 92px;
-      border-radius: 999px;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 42px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .rotate-phone-svg {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       color: #f4f4f5;
       animation: tiltPhone 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     @keyframes tiltPhone {
-      0%, 16% { transform: rotate(0deg); opacity: 0.85; }
+      0%, 16% { transform: rotate(0deg); opacity: 0.8; }
       46%, 72% { transform: rotate(-90deg); opacity: 1; }
-      92%, 100% { transform: rotate(0deg); opacity: 0.85; }
+      92%, 100% { transform: rotate(0deg); opacity: 0.8; }
     }
 
     #rotate-overlay h1 {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: #fafafa;
     }
 
     #rotate-overlay p {
       margin: 0;
-      max-width: 268px;
+      max-width: 270px;
       font-size: 13px;
       font-weight: 500;
       line-height: 1.55;
-      color: #9ca3af;
+      color: var(--muted);
     }
 
     .lock-landscape-btn {
@@ -108,19 +108,17 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
       padding: 12px 22px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: #fafafa;
-      color: #090a0e;
+      color: #0a0b0e;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.12s ease;
     }
 
     .lock-landscape-btn:active {
       transform: scale(0.96);
-      opacity: 0.9;
     }
 
     @media (orientation: portrait) {
@@ -128,501 +126,463 @@
       .ps3-stage { display: none !important; }
     }
 
-    /* ===== FULL-VIEWPORT SATIN-BLACK DUALSHOCK 3 FACEPLATE ===== */
+    /* ===== FULL-STAGE LANDSCAPE LAYOUT ===== */
     .ps3-stage {
       width: 100%;
       height: 100%;
       padding:
-        max(6px, env(safe-area-inset-top))
-        max(8px, env(safe-area-inset-right))
+        max(4px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
         max(6px, env(safe-area-inset-bottom))
-        max(8px, env(safe-area-inset-left));
-      display: flex;
-      background: #07080b;
-    }
-
-    .ds3-faceplate {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      height: 100%;
+        max(12px, env(safe-area-inset-left));
       display: flex;
       flex-direction: column;
-      border-radius: 26px;
-      background:
-        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 255, 255, 0.07) 0%, transparent 62%),
-        radial-gradient(circle at 16% 52%, rgba(255, 255, 255, 0.03) 0%, transparent 32%),
-        radial-gradient(circle at 84% 52%, rgba(255, 255, 255, 0.03) 0%, transparent 32%),
-        linear-gradient(180deg, var(--plate-hi) 0%, var(--plate-mid) 46%, var(--plate-lo) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 -18px 36px rgba(0, 0, 0, 0.65),
-        0 0 0 1px #000000;
-      overflow: hidden;
-    }
-
-    /* Subtle Machined Texture Lines */
-    .ds3-faceplate::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 0);
-      background-size: 6px 6px;
-      pointer-events: none;
-      opacity: 0.7;
-    }
-
-    /* Beveled Shoulder Bumpers (L1 / R1) */
-    .shoulder-rail {
-      position: absolute;
-      top: 0;
-      height: 12px;
-      width: 118px;
-      background: linear-gradient(180deg, #3c404c 0%, #1c1e26 100%);
-      border-bottom: 1px solid #050507;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8.5px;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      color: rgba(255, 255, 255, 0.42);
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      pointer-events: none;
-      z-index: 2;
-    }
-    .shoulder-l {
-      left: 56px;
-      border-radius: 0 0 14px 14px;
-      border-left: 1px solid #050507;
-      border-right: 1px solid #050507;
-    }
-    .shoulder-r {
-      right: 56px;
-      border-radius: 0 0 14px 14px;
-      border-left: 1px solid #050507;
-      border-right: 1px solid #050507;
-    }
-
-    /* Top-Center Hardware Strip */
-    .hw-strip {
-      position: relative;
-      z-index: 3;
-      height: 44px;
-      padding: 10px 18px 0;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
+      justify-content: space-between;
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 56%, rgba(44, 48, 60, 0.28) 0%, transparent 72%),
+        var(--bg-stage);
     }
 
-    .strip-left {
+    /* ===== TOP UTILITY BAR (OUTSIDE CONTROLLER BODY) ===== */
+    .top-bar {
+      width: 100%;
+      max-width: 960px;
+      height: 32px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      padding: 0 4px;
+    }
+
+    .bar-left,
+    .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       min-width: 0;
     }
 
     .brand-mini {
       font-family: 'Archivo Black', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.01em;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.86);
       white-space: nowrap;
     }
-    .brand-mini span { color: var(--red); }
+    .brand-mini span { color: var(--cir); }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(250, 204, 21, 0.12);
+      background: rgba(234, 179, 8, 0.12);
       color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.3);
+      border: 1px solid rgba(234, 179, 8, 0.28);
       white-space: nowrap;
     }
     .status-pill.connected {
-      background: rgba(34, 197, 94, 0.14);
+      background: rgba(34, 197, 94, 0.12);
       color: #86efac;
-      border-color: rgba(34, 197, 94, 0.38);
+      border-color: rgba(34, 197, 94, 0.34);
     }
     .status-pill.error {
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(239, 68, 68, 0.12);
       color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
+      border-color: rgba(239, 68, 68, 0.34);
     }
     .dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: currentColor;
-      box-shadow: 0 0 6px currentColor;
-    }
-
-    /* Center LED Array + Etched Branding */
-    .hw-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .leds {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 3px 12px;
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
-    }
-
-    .led-item {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7.5px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.38);
-    }
-
-    .led-bar {
-      width: 9px;
-      height: 3.5px;
-      border-radius: 2px;
-      background: #27272d;
-      transition: all 0.25s ease;
-    }
-
-    .led-bar.on {
-      background: #ff3b30;
-      box-shadow: 0 0 7px #ff3b30, 0 0 14px rgba(255, 59, 48, 0.85);
-    }
-
-    .ds3-wordmark {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.28em;
-      color: rgba(255, 255, 255, 0.48);
-      white-space: nowrap;
-    }
-
-    .strip-right {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
+      flex-shrink: 0;
     }
 
     .room-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.62);
-      background: rgba(0, 0, 0, 0.36);
+      color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 999px;
-      padding: 3px 9px;
+      padding: 2px 8px;
       white-space: nowrap;
     }
 
     .icon-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #e4e4e7;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .icon-btn:active { background: rgba(255, 255, 255, 0.16); }
-
-    /* ===== 3-COLUMN ERGONOMIC DECK ===== */
-    .deck {
-      position: relative;
-      z-index: 3;
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 1fr minmax(170px, 0.78fr) 1fr;
-      align-items: center;
-      padding: 4px clamp(12px, 3vw, 34px) 10px;
-      gap: 10px;
-    }
-
-    .zone {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 100%;
+      padding: 0;
+      cursor: pointer;
+    }
+    .icon-btn svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+    .icon-btn:active {
+      background: rgba(255, 255, 255, 0.14);
     }
 
-    /* Recessed Circular Control Wells */
-    .control-well {
+    /* ===== PROPORTIONAL DUALSHOCK 3 CHASSIS (940 x 400) ===== */
+    .pad-viewport {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ds3-chassis {
       position: relative;
-      width: clamp(156px, 54vh, 214px);
-      height: clamp(156px, 54vh, 214px);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 42%, #0c0d11 0%, #14161c 68%, #1e212a 100%);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow:
-        inset 0 10px 22px rgba(0, 0, 0, 0.85),
-        inset 0 -3px 8px rgba(255, 255, 255, 0.05),
-        0 1px 0 rgba(255, 255, 255, 0.07);
+      aspect-ratio: 940 / 400;
+      width: min(96vw, calc((100dvh - 46px) * 2.35));
+      max-height: calc(100dvh - 46px);
+      container-type: inline-size;
+      user-select: none;
+    }
+
+    .ds3-svg-body {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.72));
+    }
+
+    /* ===== LEFT: TIGHT 4-PIECE PLAYSTATION D-PAD ===== */
+    .dpad-cluster {
+      position: absolute;
+      left: 20.745%;
+      top: 47.5%;
+      width: 18.62%;
+      height: 43.75%;
+      transform: translate(-50%, -50%);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       align-items: center;
       justify-items: center;
-      padding: clamp(8px, 2.2vh, 13px);
     }
 
-    /* ===== LEFT: AUTHENTIC 4-PIECE PS3 D-PAD ===== */
     .dpad-btn {
+      position: relative;
       width: 100%;
       height: 100%;
-      border: 1px solid #050608;
-      background: linear-gradient(180deg, #343844 0%, #1e2028 100%);
-      color: rgba(255, 255, 255, 0.58);
-      display: grid;
-      place-items: center;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: rgba(226, 232, 240, 0.62);
       cursor: pointer;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 4px 8px rgba(0, 0, 0, 0.72);
-      transition: transform 0.05s ease, background 0.05s ease, color 0.05s ease, box-shadow 0.05s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.05s ease, color 0.05s ease, filter 0.05s ease;
     }
 
-    .dpad-btn svg {
-      width: 38%;
-      height: 38%;
-      fill: currentColor;
+    .dpad-btn .dpad-shape {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     .dpad-up {
-      grid-column: 2; grid-row: 1;
-      clip-path: polygon(10% 0%, 90% 0%, 90% 66%, 50% 100%, 10% 66%);
-      border-radius: 8px 8px 2px 2px;
-      padding-bottom: 18%;
+      grid-column: 2;
+      grid-row: 1;
+      height: 118%;
+      align-self: start;
     }
     .dpad-down {
-      grid-column: 2; grid-row: 3;
-      clip-path: polygon(10% 34%, 50% 0%, 90% 34%, 90% 100%, 10% 100%);
-      border-radius: 2px 2px 8px 8px;
-      padding-top: 18%;
+      grid-column: 2;
+      grid-row: 3;
+      height: 118%;
+      align-self: end;
     }
     .dpad-left {
-      grid-column: 1; grid-row: 2;
-      clip-path: polygon(0% 10%, 66% 10%, 100% 50%, 66% 90%, 0% 90%);
-      border-radius: 8px 2px 2px 8px;
-      padding-right: 18%;
+      grid-column: 1;
+      grid-row: 2;
+      width: 118%;
+      justify-self: start;
     }
     .dpad-right {
-      grid-column: 3; grid-row: 2;
-      clip-path: polygon(34% 10%, 100% 10%, 100% 90%, 34% 90%, 0% 50%);
-      border-radius: 2px 8px 8px 2px;
-      padding-left: 18%;
+      grid-column: 3;
+      grid-row: 2;
+      width: 118%;
+      justify-self: end;
     }
 
-    .dpad-center-cap {
-      grid-column: 2; grid-row: 2;
-      width: 52%;
-      height: 52%;
+    .dpad-pivot {
+      grid-column: 2;
+      grid-row: 2;
+      width: 44%;
+      height: 44%;
       border-radius: 50%;
-      background: radial-gradient(circle, #0b0c10 40%, #1a1d24 100%);
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9);
+      background: radial-gradient(circle at 42% 38%, #1d2028 0%, #0d0f14 78%);
+      border: 1px solid rgba(0, 0, 0, 0.8);
       pointer-events: none;
+      z-index: 2;
     }
 
     .dpad-btn.pressed,
     .dpad-btn:active {
-      transform: scale(0.92);
-      background: linear-gradient(180deg, #4b5060 0%, #262933 100%);
-      color: var(--gold);
-      box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.85);
+      transform: scale(0.94);
+      color: #ffffff;
+      filter: brightness(1.38);
     }
 
     /* ===== CENTER BRIDGE ===== */
-    .center-bridge {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: clamp(10px, 3.5vh, 22px) 0 4px;
-    }
-
-    .mid-controls {
+    .led-row {
+      position: absolute;
+      left: 50%;
+      top: 20.5%;
+      transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 22px;
-    }
-
-    .mid-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mid-item label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: rgba(255, 255, 255, 0.42);
-    }
-
-    .select-btn {
-      width: 30px;
-      height: 11px;
-      border-radius: 3px;
-      border: 1px solid #050507;
-      background: linear-gradient(180deg, #353844 0%, #171920 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 4px rgba(0, 0, 0, 0.7);
-    }
-
-    .start-btn {
-      width: 38px;
-      height: 20px;
-      border: none;
-      cursor: pointer;
-      background: linear-gradient(180deg, #fde047 0%, #d4a017 100%);
-      clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
-      transition: transform 0.06s ease, filter 0.06s ease;
-    }
-    .start-btn.pressed,
-    .start-btn:active {
-      transform: scale(0.88);
-      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.7)) brightness(1.1);
-    }
-
-    /* Iconic Glossy PS Home Button */
-    .ps-home {
-      width: clamp(46px, 14.5vh, 56px);
-      height: clamp(46px, 14.5vh, 56px);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 36% 28%, #474b59 0%, #1b1d25 56%, #0b0c10 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 6px 14px rgba(0, 0, 0, 0.8),
-        inset 0 2px 2px rgba(255, 255, 255, 0.2);
-      display: grid;
-      place-items: center;
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 13px;
-      letter-spacing: -0.04em;
-      color: rgba(255, 255, 255, 0.72);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
-    }
-    .ps-home span { color: var(--red); }
-    .ps-home.connected {
-      border-color: rgba(34, 197, 94, 0.8);
-      color: #ffffff;
-      box-shadow:
-        0 0 18px rgba(34, 197, 94, 0.45),
-        0 6px 14px rgba(0, 0, 0, 0.8),
-        inset 0 2px 6px rgba(34, 197, 94, 0.18);
-    }
-
-    /* Twin Concave Analog Thumbsticks (Neatly Tucked in Center Bridge Bottom) */
-    .sticks-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(22px, 5vw, 40px);
-    }
-
-    .stick-well {
-      width: clamp(54px, 18vh, 72px);
-      height: clamp(54px, 18vh, 72px);
-      border-radius: 50%;
-      background: radial-gradient(circle, #07080a 56%, #1f222b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      box-shadow:
-        inset 0 6px 12px rgba(0, 0, 0, 0.92),
-        0 1px 0 rgba(255, 255, 255, 0.07);
-      display: grid;
-      place-items: center;
+      gap: 1.5cqw;
+      padding: 0.35cqw 1.3cqw;
+      border-radius: 0.55cqw;
+      background: rgba(5, 6, 9, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       pointer-events: none;
     }
 
-    .stick-cap {
-      width: 74%;
-      height: 74%;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 42% 34%, #3c404d 0%, #1c1e25 58%, #0e0f13 100%);
-      border: 1.5px solid #2e323e;
-      box-shadow:
-        0 6px 12px rgba(0, 0, 0, 0.85),
-        inset 0 2px 4px rgba(255, 255, 255, 0.12);
-      display: grid;
-      place-items: center;
+    .led-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25cqw;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 7.5px;
+      font-size: clamp(6px, 0.78cqw, 8px);
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.24);
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.38);
     }
 
-    /* ===== RIGHT: PURE PIANO-BLACK CONVEX PS3 FACE BUTTONS ===== */
+    .led-bar {
+      width: 1.05cqw;
+      height: 0.34cqw;
+      min-width: 7px;
+      min-height: 2.5px;
+      border-radius: 2px;
+      background: #23262e;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .led-bar.on {
+      background: #ef4444;
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.85);
+    }
+
+    .ds3-silkscreen {
+      position: absolute;
+      left: 50%;
+      top: 28.4%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(6px, 0.85cqw, 9px);
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: rgba(255, 255, 255, 0.42);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .mid-row {
+      position: absolute;
+      left: 50%;
+      top: 39.8%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5.2cqw;
+    }
+
+    .mid-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55cqw;
+    }
+
+    .mid-slot span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(6px, 0.82cqw, 8.5px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.46);
+      line-height: 1;
+    }
+
+    .select-btn {
+      width: 3.3cqw;
+      min-width: 22px;
+      height: 1.15cqw;
+      min-height: 8px;
+      padding: 0;
+      border-radius: 0.3cqw;
+      border: 1px solid #07080b;
+      background: linear-gradient(180deg, #3c404b 0%, #20232b 58%, #14161c 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 2px 3px rgba(0, 0, 0, 0.7);
+      cursor: default;
+    }
+
+    .start-btn {
+      position: relative;
+      width: 3.4cqw;
+      min-width: 24px;
+      height: 1.75cqw;
+      min-height: 12px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.06s ease, filter 0.06s ease;
+    }
+
+    /* Generous invisible tap area for START */
+    .start-btn::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+    }
+
+    .start-btn svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8));
+    }
+
+    .start-btn.pressed,
+    .start-btn:active {
+      transform: scale(0.9);
+      filter: brightness(1.32);
+    }
+
+    /* Glossy Circular PS Home Button (flex centered SVG emblem) */
+    .ps-home {
+      position: absolute;
+      left: 50%;
+      top: 56.5%;
+      transform: translate(-50%, -50%);
+      width: 5.5cqw;
+      height: 5.5cqw;
+      min-width: 32px;
+      min-height: 32px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 36% 24%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.03) 36%, transparent 58%),
+        radial-gradient(circle at 50% 62%, #2c303b 0%, #171920 68%, #0d0f14 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.78),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+      pointer-events: none;
+    }
+
+    .ps-home svg {
+      width: 60%;
+      height: 60%;
+      display: block;
+    }
+
+    .ps-home.connected {
+      border-color: rgba(34, 197, 94, 0.85);
+      box-shadow:
+        0 0 12px rgba(34, 197, 94, 0.32),
+        0 3px 8px rgba(0, 0, 0, 0.78),
+        inset 0 1px 4px rgba(34, 197, 94, 0.16);
+    }
+
+    /* ===== RIGHT: PIANO-BLACK CONVEX FACE BUTTONS ===== */
+    .face-cluster {
+      position: absolute;
+      left: 79.255%;
+      top: 47.5%;
+      width: 20.21%;
+      height: 47.5%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      align-items: center;
+      justify-items: center;
+    }
+
     .ps-btn {
       position: relative;
-      width: clamp(50px, 16.5vh, 66px);
-      height: clamp(50px, 16.5vh, 66px);
+      width: 98%;
+      height: 98%;
+      padding: 0;
       border-radius: 50%;
-      border: 1.5px solid #06070a;
+      border: 1.5px solid #090b0f;
       background:
-        radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%),
-        radial-gradient(circle at 50% 60%, #272a34 0%, #13151b 68%, #090a0e 100%);
+        radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 30%, transparent 56%),
+        radial-gradient(circle at 50% 60%, #2a2e38 0%, #15171e 66%, #0c0d11 100%);
       box-shadow:
-        0 6px 14px rgba(0, 0, 0, 0.88),
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.7);
-      display: grid;
-      place-items: center;
+        0 4px 10px rgba(0, 0, 0, 0.82),
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: transform 0.05s ease, box-shadow 0.05s ease, border-color 0.05s ease;
     }
 
     .ps-btn svg {
-      width: 56%;
-      height: 56%;
-      filter: drop-shadow(0 0 5px currentColor);
+      width: 54%;
+      height: 54%;
+      display: block;
     }
 
-    .btn-tri { grid-column: 2; grid-row: 1; color: var(--green); }
-    .btn-sq  { grid-column: 1; grid-row: 2; color: var(--pink); }
-    .btn-cir { grid-column: 3; grid-row: 2; color: var(--red); }
-    .btn-crs { grid-column: 2; grid-row: 3; color: var(--blue); }
+    .btn-tri { grid-column: 2; grid-row: 1; color: var(--tri); }
+    .btn-sq  { grid-column: 1; grid-row: 2; color: var(--sq); }
+    .btn-cir { grid-column: 3; grid-row: 2; color: var(--cir); }
+    .btn-crs { grid-column: 2; grid-row: 3; color: var(--crs); }
 
     .ps-btn.pressed,
     .ps-btn:active {
-      transform: scale(0.91) translateY(2px);
+      transform: scale(0.92) translateY(2px);
       border-color: currentColor;
       box-shadow:
-        0 0 22px currentColor,
-        0 1px 4px rgba(0, 0, 0, 0.9),
-        inset 0 3px 10px rgba(0, 0, 0, 0.85);
+        0 0 16px color-mix(in srgb, currentColor 55%, transparent),
+        0 1px 3px rgba(0, 0, 0, 0.9),
+        inset 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    /* Manual Room Entry Overlay */
+    /* ===== MANUAL ROOM ENTRY OVERLAY ===== */
     .overlay {
       position: fixed;
       inset: 0;
@@ -639,7 +599,7 @@
       background: #14161d;
       color: #f4f4f5;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
+      border-radius: 18px;
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7);
       padding: 24px;
       max-width: 340px;
@@ -648,15 +608,15 @@
     }
 
     .overlay-card h2 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       margin: 0 0 8px;
     }
 
     .overlay-card p {
       font-size: 13px;
-      color: #9ca3af;
+      color: var(--muted);
       margin: 0 0 16px;
     }
 
@@ -672,7 +632,7 @@
       background: #0b0c10;
       color: #fafafa;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
+      border-radius: 10px;
       margin-bottom: 14px;
     }
 
@@ -681,7 +641,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       padding: 12px;
       background: #fafafa;
       color: #090a0e;
@@ -708,100 +668,278 @@
     </button>
   </div>
 
-  <!-- Full-Viewport DualShock 3 Satin-Black Faceplate -->
+  <!-- Full-Stage DualShock 3 View -->
   <div class="ps3-stage">
-    <div class="ds3-faceplate" role="group" aria-label="DualShock 3 Virtual Controller">
-      <div class="shoulder-rail shoulder-l">L1</div>
-      <div class="shoulder-rail shoulder-r">R1</div>
+    <header class="top-bar">
+      <div class="bar-left">
+        <span class="brand-mini"><span>/</span>stroop</span>
+        <span id="status-pill" class="status-pill">
+          <span class="dot"></span>
+          <span id="status-text">MENGHUBUNGKAN...</span>
+        </span>
+      </div>
+      <div class="bar-right">
+        <span id="room-badge" class="room-pill">ROOM: ----</span>
+        <button id="btn-reconnect" type="button" class="icon-btn" aria-label="Sambung ulang" title="Sambung ulang">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+        <button id="btn-fs" type="button" class="icon-btn" aria-label="Layar penuh" title="Layar penuh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <polyline points="21 15 21 21 15 21"></polyline>
+            <polyline points="3 9 3 3 9 3"></polyline>
+          </svg>
+        </button>
+      </div>
+    </header>
 
-      <!-- Top Hardware Strip -->
-      <header class="hw-strip">
-        <div class="strip-left">
-          <span class="brand-mini"><span>/</span>stroop</span>
-          <span id="status-pill" class="status-pill">
-            <span class="dot"></span>
-            <span id="status-text">MENGHUBUNGKAN...</span>
-          </span>
+    <main class="pad-viewport">
+      <div class="ds3-chassis" role="group" aria-label="DualShock 3 Virtual Controller">
+        <!-- Authentic Contoured DualShock 3 Silhouette SVG -->
+        <svg class="ds3-svg-body" viewBox="0 0 940 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="shellGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c303a" />
+              <stop offset="16%" stop-color="#1e2129" />
+              <stop offset="56%" stop-color="#15171d" />
+              <stop offset="100%" stop-color="#0d0f14" />
+            </linearGradient>
+            <linearGradient id="shellRim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.22)" />
+              <stop offset="35%" stop-color="rgba(255,255,255,0.06)" />
+              <stop offset="100%" stop-color="rgba(0,0,0,0.4)" />
+            </linearGradient>
+            <linearGradient id="bumperGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3d4250" />
+              <stop offset="55%" stop-color="#232630" />
+              <stop offset="100%" stop-color="#14161c" />
+            </linearGradient>
+            <linearGradient id="bridgeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#23262f" />
+              <stop offset="50%" stop-color="#181a21" />
+              <stop offset="100%" stop-color="#101217" />
+            </linearGradient>
+            <radialGradient id="lobeGrad" cx="46%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#252831" />
+              <stop offset="68%" stop-color="#171920" />
+              <stop offset="100%" stop-color="#0e1015" />
+            </radialGradient>
+            <radialGradient id="wellGrad" cx="50%" cy="44%" r="54%">
+              <stop offset="0%" stop-color="#0b0c10" />
+              <stop offset="76%" stop-color="#14161c" />
+              <stop offset="100%" stop-color="#20232c" />
+            </radialGradient>
+            <radialGradient id="stickWellGrad" cx="50%" cy="46%" r="54%">
+              <stop offset="0%" stop-color="#06070a" />
+              <stop offset="72%" stop-color="#12141a" />
+              <stop offset="100%" stop-color="#252832" />
+            </radialGradient>
+            <radialGradient id="stickCapGrad" cx="42%" cy="34%" r="64%">
+              <stop offset="0%" stop-color="#3e424f" />
+              <stop offset="48%" stop-color="#20232b" />
+              <stop offset="86%" stop-color="#12141a" />
+              <stop offset="100%" stop-color="#0a0b0e" />
+            </radialGradient>
+            <radialGradient id="stickConcaveGrad" cx="50%" cy="54%" r="54%">
+              <stop offset="0%" stop-color="#16181e" />
+              <stop offset="72%" stop-color="#232630" />
+              <stop offset="100%" stop-color="#333742" />
+            </radialGradient>
+            <linearGradient id="gripShadeL" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.08)" />
+              <stop offset="45%" stop-color="rgba(255,255,255,0.0)" />
+              <stop offset="100%" stop-color="rgba(0,0,0,0.34)" />
+            </linearGradient>
+            <linearGradient id="gripShadeR" x1="1" y1="0" x2="0" y2="0.4">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.08)" />
+              <stop offset="45%" stop-color="rgba(255,255,255,0.0)" />
+              <stop offset="100%" stop-color="rgba(0,0,0,0.34)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Sculpted Top Shoulder Bumpers (L1 / R1) -->
+          <path d="M 122,68 C 132,38 156,30 195,30 C 234,30 258,38 268,68 Z"
+                fill="url(#bumperGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+          <path d="M 672,68 C 682,38 706,30 745,30 C 784,30 808,38 818,68 Z"
+                fill="url(#bumperGrad)" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+          <text x="195" y="49" text-anchor="middle" fill="rgba(255,255,255,0.38)"
+                font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="2">L1</text>
+          <text x="745" y="49" text-anchor="middle" fill="rgba(255,255,255,0.38)"
+                font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="2">R1</text>
+
+          <!-- Main Contoured DualShock 3 Body -->
+          <path d="M 470,66
+                   L 652,66
+                   C 678,66 692,56 745,56
+                   C 832,56 894,116 894,198
+                   C 894,250 874,322 838,360
+                   C 814,385 776,386 750,362
+                   C 716,330 682,292 648,292
+                   C 636,334 606,360 572,360
+                   C 534,360 502,332 496,294
+                   C 492,276 482,272 470,272
+                   C 458,272 448,276 444,294
+                   C 438,332 406,360 368,360
+                   C 334,360 304,334 292,292
+                   C 258,292 224,330 190,362
+                   C 164,386 126,385 102,360
+                   C 66,322 46,250 46,198
+                   C 46,116 108,56 195,56
+                   C 248,56 262,66 288,66
+                   Z"
+                fill="url(#shellGrad)" stroke="url(#shellRim)" stroke-width="1.6" />
+
+          <!-- Subtle Ergonomic Grip Highlights -->
+          <path d="M 195,56 C 108,56 46,116 46,198 C 46,250 66,322 102,360 C 126,385 164,386 190,362 C 212,341 232,318 250,304 L 222,262 Z"
+                fill="url(#gripShadeL)" opacity="0.65" />
+          <path d="M 745,56 C 832,56 894,116 894,198 C 894,250 874,322 838,360 C 814,385 776,386 750,362 C 728,341 708,318 690,304 L 718,262 Z"
+                fill="url(#gripShadeR)" opacity="0.65" />
+
+          <!-- Recessed Center Bridge Panel -->
+          <rect x="312" y="68" width="316" height="196" rx="34"
+                fill="url(#bridgeGrad)" stroke="rgba(255,255,255,0.045)" stroke-width="1" />
+
+          <!-- Subtle Studio Top-Edge Highlight Line -->
+          <path d="M 294,68 L 646,68" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-linecap="round" />
+
+          <!-- Left Control Lobe & Recessed D-Pad Well -->
+          <circle cx="195" cy="190" r="118" fill="url(#lobeGrad)" stroke="rgba(255,255,255,0.06)" stroke-width="1.2" />
+          <circle cx="195" cy="190" r="99" fill="url(#wellGrad)" stroke="rgba(0,0,0,0.75)" stroke-width="1.5" />
+          <circle cx="195" cy="190" r="96" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+
+          <!-- Right Control Lobe & Recessed Face-Button Well -->
+          <circle cx="745" cy="190" r="118" fill="url(#lobeGrad)" stroke="rgba(255,255,255,0.06)" stroke-width="1.2" />
+          <circle cx="745" cy="190" r="99" fill="url(#wellGrad)" stroke="rgba(0,0,0,0.75)" stroke-width="1.5" />
+          <circle cx="745" cy="190" r="96" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+
+          <!-- Left Analog Thumbstick (Authentic Concave Rubber Cap, no text) -->
+          <circle cx="368" cy="286" r="64" fill="url(#stickWellGrad)" stroke="rgba(255,255,255,0.06)" stroke-width="1.2" />
+          <circle cx="368" cy="286" r="52" fill="#090a0d" stroke="rgba(0,0,0,0.9)" stroke-width="1" />
+          <circle cx="368" cy="286" r="44" fill="url(#stickCapGrad)" stroke="#383c48" stroke-width="1.2" />
+          <circle cx="368" cy="286" r="34" fill="url(#stickConcaveGrad)" stroke="rgba(0,0,0,0.55)" stroke-width="1" />
+          <circle cx="368" cy="286" r="26" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <circle cx="368" cy="286" r="18" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1" />
+
+          <!-- Right Analog Thumbstick (Authentic Concave Rubber Cap, no text) -->
+          <circle cx="572" cy="286" r="64" fill="url(#stickWellGrad)" stroke="rgba(255,255,255,0.06)" stroke-width="1.2" />
+          <circle cx="572" cy="286" r="52" fill="#090a0d" stroke="rgba(0,0,0,0.9)" stroke-width="1" />
+          <circle cx="572" cy="286" r="44" fill="url(#stickCapGrad)" stroke="#383c48" stroke-width="1.2" />
+          <circle cx="572" cy="286" r="34" fill="url(#stickConcaveGrad)" stroke="rgba(0,0,0,0.55)" stroke-width="1" />
+          <circle cx="572" cy="286" r="26" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+          <circle cx="572" cy="286" r="18" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1" />
+        </svg>
+
+        <!-- LEFT: Authentic Tight 4-Piece PlayStation D-Pad -->
+        <div class="dpad-cluster" aria-label="Tombol Arah D-Pad">
+          <button type="button" class="dpad-btn dpad-up" data-act="up" aria-label="Atas / Loncat">
+            <svg class="dpad-shape" viewBox="0 0 60 72" aria-hidden="true">
+              <path d="M 10,4 Q 30,0 50,4 Q 54,6 54,12 L 54,48 L 30,68 L 6,48 L 6,12 Q 6,6 10,4 Z"
+                    fill="#2b2f3a" stroke="#08090d" stroke-width="2" />
+              <path d="M 10,6 Q 30,2 50,6" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M 30,21 L 39,34 L 21,34 Z" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button type="button" class="dpad-btn dpad-left" data-act="left" aria-label="Kiri">
+            <svg class="dpad-shape" viewBox="0 0 72 60" aria-hidden="true">
+              <path d="M 4,10 Q 0,30 4,50 Q 6,54 12,54 L 48,54 L 68,30 L 48,6 L 12,6 Q 6,6 4,10 Z"
+                    fill="#2b2f3a" stroke="#08090d" stroke-width="2" />
+              <path d="M 6,10 Q 2,30 6,50" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M 21,30 L 34,21 L 34,39 Z" fill="currentColor" />
+            </svg>
+          </button>
+
+          <div class="dpad-pivot" aria-hidden="true"></div>
+
+          <button type="button" class="dpad-btn dpad-right" data-act="right" aria-label="Kanan">
+            <svg class="dpad-shape" viewBox="0 0 72 60" aria-hidden="true">
+              <path d="M 68,10 Q 72,30 68,50 Q 66,54 60,54 L 24,54 L 4,30 L 24,6 L 60,6 Q 66,6 68,10 Z"
+                    fill="#2b2f3a" stroke="#08090d" stroke-width="2" />
+              <path d="M 66,10 Q 70,30 66,50" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M 51,30 L 38,21 L 38,39 Z" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button type="button" class="dpad-btn dpad-down" data-act="down" aria-label="Bawah / Nunduk">
+            <svg class="dpad-shape" viewBox="0 0 60 72" aria-hidden="true">
+              <path d="M 10,68 Q 30,72 50,68 Q 54,66 54,60 L 54,24 L 30,4 L 6,24 L 6,60 Q 6,66 10,68 Z"
+                    fill="#2b2f3a" stroke="#08090d" stroke-width="2" />
+              <path d="M 10,25 L 30,8 L 50,25" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-linecap="round" />
+              <path d="M 30,51 L 21,38 L 39,38 Z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
 
-        <div class="hw-center">
-          <div class="leds" aria-label="Indikator Player">
-            <div class="led-item">1<div id="led-1" class="led-bar"></div></div>
-            <div class="led-item">2<div class="led-bar"></div></div>
-            <div class="led-item">3<div class="led-bar"></div></div>
-            <div class="led-item">4<div class="led-bar"></div></div>
-          </div>
-          <span class="ds3-wordmark">DUALSHOCK 3 · SIXAXIS</span>
+        <!-- CENTER BRIDGE: LEDs, SELECT/START, PS HOME -->
+        <div class="led-row" aria-label="Indikator Player">
+          <div class="led-item"><span>1</span><div id="led-1" class="led-bar"></div></div>
+          <div class="led-item"><span>2</span><div class="led-bar"></div></div>
+          <div class="led-item"><span>3</span><div class="led-bar"></div></div>
+          <div class="led-item"><span>4</span><div class="led-bar"></div></div>
         </div>
 
-        <div class="strip-right">
-          <span id="room-badge" class="room-pill">ROOM: ----</span>
-          <button id="btn-reconnect" type="button" class="icon-btn" aria-label="Sambung ulang" title="Sambung ulang">↻</button>
-          <button id="btn-fs" type="button" class="icon-btn" aria-label="Layar penuh" title="Layar penuh">⛶</button>
+        <span class="ds3-silkscreen">DUALSHOCK 3</span>
+
+        <div class="mid-row">
+          <div class="mid-slot">
+            <button type="button" class="select-btn" aria-label="Select" disabled></button>
+            <span>SELECT</span>
+          </div>
+          <div class="mid-slot">
+            <button type="button" class="start-btn" data-key="START" aria-label="Start">
+              <svg viewBox="0 0 36 18" aria-hidden="true">
+                <defs>
+                  <linearGradient id="startGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#484d5b" />
+                    <stop offset="55%" stop-color="#272a34" />
+                    <stop offset="100%" stop-color="#171920" />
+                  </linearGradient>
+                </defs>
+                <path d="M 2,2.4 Q 2,1 4,1.6 L 33,8 Q 35,9 33,10 L 4,16.4 Q 2,17 2,15.6 Z"
+                      fill="url(#startGrad)" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <span>START</span>
+          </div>
         </div>
-      </header>
 
-      <!-- 3-Column Ergonomic Deck -->
-      <main class="deck">
-        <!-- LEFT: 4-Piece PlayStation D-Pad -->
-        <section class="zone">
-          <div class="control-well" aria-label="Tombol Arah D-Pad">
-            <button type="button" class="dpad-btn dpad-up" data-act="up" aria-label="Atas / Loncat">
-              <svg viewBox="0 0 24 24"><path d="M12 6l7 10H5z"/></svg>
-            </button>
-            <button type="button" class="dpad-btn dpad-left" data-act="left" aria-label="Kiri">
-              <svg viewBox="0 0 24 24"><path d="M6 12l10-7v14z"/></svg>
-            </button>
-            <div class="dpad-center-cap" aria-hidden="true"></div>
-            <button type="button" class="dpad-btn dpad-right" data-act="right" aria-label="Kanan">
-              <svg viewBox="0 0 24 24"><path d="M18 12L8 19V5z"/></svg>
-            </button>
-            <button type="button" class="dpad-btn dpad-down" data-act="down" aria-label="Bawah / Nunduk">
-              <svg viewBox="0 0 24 24"><path d="M12 18L5 8h14z"/></svg>
-            </button>
-          </div>
-        </section>
+        <!-- Glossy PS Home Button with single-line inline SVG emblem -->
+        <div id="ps-home" class="ps-home" aria-hidden="true">
+          <svg viewBox="0 0 40 24" aria-hidden="true">
+            <path d="M 16,4 L 11,20" stroke="#f87171" stroke-width="3.2" stroke-linecap="round" />
+            <text x="20" y="18.2" fill="#f3f4f6" font-family="Archivo Black, sans-serif" font-size="16" font-weight="900">S</text>
+          </svg>
+        </div>
 
-        <!-- CENTER: SELECT / START, PS HOME, TWIN ANALOG STICKS -->
-        <section class="center-bridge">
-          <div class="mid-controls">
-            <div class="mid-item">
-              <button type="button" class="select-btn" aria-label="Select" disabled></button>
-              <label>SELECT</label>
-            </div>
-            <div class="mid-item">
-              <button type="button" class="start-btn" data-key="START" aria-label="Start"></button>
-              <label style="color: var(--gold);">START</label>
-            </div>
-          </div>
-
-          <div id="ps-home" class="ps-home" aria-hidden="true"><span>/</span>S</div>
-
-          <div class="sticks-row" aria-hidden="true">
-            <div class="stick-well"><div class="stick-cap">L3</div></div>
-            <div class="stick-well"><div class="stick-cap">R3</div></div>
-          </div>
-        </section>
-
-        <!-- RIGHT: Pure Piano-Black Convex PlayStation Buttons -->
-        <section class="zone">
-          <div class="control-well" aria-label="Tombol Aksi PS3">
-            <button type="button" class="ps-btn btn-tri" data-key="TRIANGLE" aria-label="Segitiga Hijau">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M12 4.5L4 18.8h16L12 4.5z"/></svg>
-            </button>
-            <button type="button" class="ps-btn btn-sq" data-key="SQUARE" aria-label="Kotak Pink">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="4.8" y="4.8" width="14.4" height="14.4" rx="1.2"/></svg>
-            </button>
-            <button type="button" class="ps-btn btn-cir" data-key="CIRCLE" aria-label="Lingkaran Merah">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="7.6"/></svg>
-            </button>
-            <button type="button" class="ps-btn btn-crs" data-key="CROSS" aria-label="Silang Biru">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg>
-            </button>
-          </div>
-        </section>
-      </main>
-    </div>
+        <!-- RIGHT: Glossy Piano-Black Convex PlayStation Face Buttons -->
+        <div class="face-cluster" aria-label="Tombol Aksi PS3">
+          <button type="button" class="ps-btn btn-tri" data-key="TRIANGLE" aria-label="Segitiga Hijau">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4.6L4.2 18.4h15.6L12 4.6z" />
+            </svg>
+          </button>
+          <button type="button" class="ps-btn btn-sq" data-key="SQUARE" aria-label="Kotak Pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="5" width="14" height="14" rx="1" />
+            </svg>
+          </button>
+          <button type="button" class="ps-btn btn-cir" data-key="CIRCLE" aria-label="Lingkaran Merah">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <circle cx="12" cy="12" r="7.4" />
+            </svg>
+          </button>
+          <button type="button" class="ps-btn btn-crs" data-key="CROSS" aria-label="Silang Biru">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
   </div>
 
   <!-- Manual Room Entry Overlay -->
