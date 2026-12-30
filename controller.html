@@ -5,22 +5,25 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>DualShock 3 Virtual — Stroop's Paradox</title>
-  <meta name="theme-color" content="#0b0c10" />
+  <meta name="theme-color" content="#0a0b0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --bg: #0b0c10;
-      --ink: #060608;
+      --obsidian: #090a0e;
+      --plate-hi: #242730;
+      --plate-mid: #16181f;
+      --plate-lo: #0d0e13;
+      --bevel: rgba(255, 255, 255, 0.08);
+      --green: #22c55e;
       --red: #ef4444;
       --blue: #3b82f6;
-      --green: #22c55e;
       --pink: #ec4899;
-      --sun: #fde047;
+      --gold: #facc15;
     }
 
     * {
@@ -36,86 +39,88 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 0%, #232630 0%, #0b0c10 70%);
+      background: var(--obsidian);
       color: #f4f4f5;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       touch-action: manipulation;
     }
 
-    /* ===== MANDATORY LANDSCAPE GATE ===== */
+    /* ===== REFINED PORTRAIT GATE ===== */
     #rotate-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 90;
-      padding: 28px 22px;
-      background: radial-gradient(circle at 50% 35%, #23252f 0%, #090a0d 78%);
+      padding: 32px 24px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(56, 61, 78, 0.28) 0%, transparent 56%),
+        #090a0e;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .rotate-phone-wrap {
-      width: 96px;
-      height: 96px;
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.05);
+    .rotate-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
       place-items: center;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 42px rgba(0, 0, 0, 0.55);
     }
 
     .rotate-phone-svg {
-      width: 52px;
-      height: 52px;
-      color: var(--sun);
-      animation: tiltPhone 2.2s ease-in-out infinite;
+      width: 42px;
+      height: 42px;
+      color: #f4f4f5;
+      animation: tiltPhone 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     @keyframes tiltPhone {
-      0%, 15% { transform: rotate(0deg); }
-      45%, 70% { transform: rotate(-90deg); }
-      90%, 100% { transform: rotate(0deg); }
+      0%, 16% { transform: rotate(0deg); opacity: 0.85; }
+      46%, 72% { transform: rotate(-90deg); opacity: 1; }
+      92%, 100% { transform: rotate(0deg); opacity: 0.85; }
     }
 
     #rotate-overlay h1 {
       margin: 0;
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 22px;
-      letter-spacing: 0.02em;
-      color: #ffffff;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fafafa;
     }
 
     #rotate-overlay p {
       margin: 0;
-      max-width: 290px;
+      max-width: 268px;
       font-size: 13px;
-      line-height: 1.5;
-      color: #a1a1aa;
+      font-weight: 500;
+      line-height: 1.55;
+      color: #9ca3af;
     }
 
     .lock-landscape-btn {
-      margin-top: 4px;
-      font-family: 'JetBrains Mono', monospace;
+      margin-top: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.04em;
-      padding: 13px 18px;
+      padding: 12px 22px;
       border-radius: 999px;
-      border: 2px solid #09090b;
-      background: var(--sun);
-      color: #09090b;
-      box-shadow: 0 5px 0 #713f12, 0 12px 24px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #fafafa;
+      color: #090a0e;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
     }
 
     .lock-landscape-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #713f12;
+      transform: scale(0.96);
+      opacity: 0.9;
     }
 
     @media (orientation: portrait) {
@@ -123,508 +128,483 @@
       .ps3-stage { display: none !important; }
     }
 
-    /* ===== MAIN LANDSCAPE STAGE ===== */
+    /* ===== FULL-VIEWPORT SATIN-BLACK DUALSHOCK 3 FACEPLATE ===== */
     .ps3-stage {
+      width: 100%;
+      height: 100%;
+      padding:
+        max(6px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(6px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
+      display: flex;
+      background: #07080b;
+    }
+
+    .ds3-faceplate {
+      position: relative;
+      flex: 1;
       width: 100%;
       height: 100%;
       display: flex;
       flex-direction: column;
-      padding:
-        max(6px, env(safe-area-inset-top))
-        max(10px, env(safe-area-inset-right))
-        max(8px, env(safe-area-inset-bottom))
-        max(10px, env(safe-area-inset-left));
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 255, 255, 0.07) 0%, transparent 62%),
+        radial-gradient(circle at 16% 52%, rgba(255, 255, 255, 0.03) 0%, transparent 32%),
+        radial-gradient(circle at 84% 52%, rgba(255, 255, 255, 0.03) 0%, transparent 32%),
+        linear-gradient(180deg, var(--plate-hi) 0%, var(--plate-mid) 46%, var(--plate-lo) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -18px 36px rgba(0, 0, 0, 0.65),
+        0 0 0 1px #000000;
+      overflow: hidden;
     }
 
-    /* Compact Utility Bar */
-    .topbar {
-      height: 32px;
-      display: flex;
+    /* Subtle Machined Texture Lines */
+    .ds3-faceplate::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 0);
+      background-size: 6px 6px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    /* Beveled Shoulder Bumpers (L1 / R1) */
+    .shoulder-rail {
+      position: absolute;
+      top: 0;
+      height: 12px;
+      width: 118px;
+      background: linear-gradient(180deg, #3c404c 0%, #1c1e26 100%);
+      border-bottom: 1px solid #050507;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.42);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .shoulder-l {
+      left: 56px;
+      border-radius: 0 0 14px 14px;
+      border-left: 1px solid #050507;
+      border-right: 1px solid #050507;
+    }
+    .shoulder-r {
+      right: 56px;
+      border-radius: 0 0 14px 14px;
+      border-left: 1px solid #050507;
+      border-right: 1px solid #050507;
+    }
+
+    /* Top-Center Hardware Strip */
+    .hw-strip {
+      position: relative;
+      z-index: 3;
+      height: 44px;
+      padding: 10px 18px 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 0 6px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
-    .top-left, .top-right {
+    .strip-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-mini {
       font-family: 'Archivo Black', sans-serif;
       font-size: 12px;
-      letter-spacing: 0.02em;
-      color: #e4e4e7;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
     }
     .brand-mini span { color: var(--red); }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 800;
+      font-size: 9.5px;
+      font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(253, 224, 71, 0.16);
-      color: #fef08a;
-      border: 1px solid rgba(253, 224, 71, 0.45);
+      background: rgba(250, 204, 21, 0.12);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      white-space: nowrap;
     }
-
     .status-pill.connected {
-      background: rgba(34, 197, 94, 0.18);
+      background: rgba(34, 197, 94, 0.14);
       color: #86efac;
-      border-color: rgba(34, 197, 94, 0.55);
+      border-color: rgba(34, 197, 94, 0.38);
     }
-
     .status-pill.error {
-      background: rgba(239, 68, 68, 0.18);
+      background: rgba(239, 68, 68, 0.14);
       color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.55);
+      border-color: rgba(239, 68, 68, 0.4);
     }
-
     .dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: currentColor;
+      box-shadow: 0 0 6px currentColor;
     }
 
-    .room-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      font-weight: 700;
-      color: #a1a1aa;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 3px 8px;
-    }
-
-    .mini-btn {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 800;
-      color: #e4e4e7;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 8px;
-      padding: 3px 8px;
-      cursor: pointer;
-    }
-    .mini-btn:active { background: rgba(255, 255, 255, 0.18); }
-
-    /* ===== AUTHENTIC DUALSHOCK 3 SHELL ===== */
-    .ds3-wrap {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 4px;
-    }
-
-    .ds3 {
-      position: relative;
-      width: min(100%, 760px);
-      height: min(100%, 340px);
-      display: grid;
-      grid-template-columns: 1.05fr 0.9fr 1.05fr;
-      align-items: center;
-      border-radius: 130px 130px 155px 155px / 95px 95px 140px 140px;
-      background:
-        radial-gradient(ellipse at 50% 6%, rgba(255, 255, 255, 0.10) 0%, transparent 48%),
-        linear-gradient(180deg, #272930 0%, #16171c 48%, #0e0f13 100%);
-      border: 2px solid #383b46;
-      box-shadow:
-        inset 0 2px 1px rgba(255, 255, 255, 0.16),
-        inset 0 -10px 26px rgba(0, 0, 0, 0.78),
-        0 20px 44px rgba(0, 0, 0, 0.72),
-        0 0 0 1px #050507;
-      padding: 10px 16px 14px;
-    }
-
-    /* Sculpted Left & Right Grip Contours */
-    .ds3::before,
-    .ds3::after {
-      content: '';
-      position: absolute;
-      bottom: -22px;
-      width: 140px;
-      height: 118px;
-      background: linear-gradient(165deg, #22242b 0%, #121318 60%, #090a0d 100%);
-      border: 2px solid #2c2f38;
-      border-top: none;
-      z-index: -1;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.72);
-    }
-    .ds3::before {
-      left: 34px;
-      border-radius: 34px 28px 62px 68px / 30px 26px 90px 92px;
-      transform: rotate(14deg);
-    }
-    .ds3::after {
-      right: 34px;
-      border-radius: 28px 34px 68px 62px / 26px 30px 92px 90px;
-      transform: rotate(-14deg);
-    }
-
-    /* Shoulder Bumpers (L1 / R1) */
-    .shoulder {
-      position: absolute;
-      top: -10px;
-      width: 96px;
-      height: 14px;
-      background: linear-gradient(180deg, #3a3d47 0%, #1c1e24 100%);
-      border: 1.5px solid #090a0d;
-      border-bottom: none;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #a1a1aa;
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      pointer-events: none;
-    }
-    .shoulder-l { left: 78px; border-radius: 16px 12px 2px 2px; }
-    .shoulder-r { right: 78px; border-radius: 12px 16px 2px 2px; }
-
-    /* Left & Right Wings */
-    .wing {
-      position: relative;
-      height: 100%;
+    /* Center LED Array + Etched Branding */
+    .hw-center {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-    }
-
-    /* Recessed circular dish */
-    .dish {
-      position: relative;
-      width: clamp(138px, 44vh, 178px);
-      height: clamp(138px, 44vh, 178px);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 50% 35%, #121318 0%, #1b1d24 72%, #242730 100%);
-      box-shadow:
-        inset 0 6px 14px rgba(0, 0, 0, 0.85),
-        inset 0 -2px 5px rgba(255, 255, 255, 0.08),
-        0 1px 0 rgba(255, 255, 255, 0.08);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      align-items: center;
-      justify-items: center;
-      padding: 8px;
-      transform: translateY(-10px);
-    }
-
-    /* ===== LEFT: AUTHENTIC 4-PIECE PS3 D-PAD ===== */
-    .dpad-btn {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border: 1.5px solid #090a0d;
-      background: linear-gradient(180deg, #32353f 0%, #1e2027 100%);
-      color: #d4d4d8;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.18),
-        0 3px 6px rgba(0, 0, 0, 0.65);
-      transition: transform 0.05s ease, background 0.05s ease, color 0.05s ease, box-shadow 0.05s ease;
-    }
-
-    .dpad-btn svg {
-      width: 44%;
-      height: 44%;
-      fill: currentColor;
-      opacity: 0.78;
-    }
-
-    .dpad-up {
-      grid-column: 2; grid-row: 1;
-      clip-path: polygon(10% 0%, 90% 0%, 90% 68%, 50% 100%, 10% 68%);
-      border-radius: 7px 7px 2px 2px;
-      padding-bottom: 16%;
-    }
-    .dpad-down {
-      grid-column: 2; grid-row: 3;
-      clip-path: polygon(10% 32%, 50% 0%, 90% 32%, 90% 100%, 10% 100%);
-      border-radius: 2px 2px 7px 7px;
-      padding-top: 16%;
-    }
-    .dpad-left {
-      grid-column: 1; grid-row: 2;
-      clip-path: polygon(0% 10%, 68% 10%, 100% 50%, 68% 90%, 0% 90%);
-      border-radius: 7px 2px 2px 7px;
-      padding-right: 16%;
-    }
-    .dpad-right {
-      grid-column: 3; grid-row: 2;
-      clip-path: polygon(32% 10%, 100% 10%, 100% 90%, 32% 90%, 0% 50%);
-      border-radius: 2px 7px 7px 2px;
-      padding-left: 16%;
-    }
-
-    .dpad-core {
-      grid-column: 2; grid-row: 2;
-      width: 58%;
-      height: 58%;
-      border-radius: 50%;
-      background: radial-gradient(circle, #0e0f13 40%, #1c1e24 100%);
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
-      pointer-events: none;
-    }
-
-    .dpad-btn.pressed,
-    .dpad-btn:active {
-      transform: scale(0.92);
-      background: linear-gradient(180deg, #4b5060 0%, #272a33 100%);
-      color: var(--sun);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
-    }
-
-    /* Decorative DualShock Analog Sticks (L3 / R3) */
-    .analog-wrap {
-      position: absolute;
-      bottom: 6px;
-      width: clamp(54px, 17vh, 72px);
-      height: clamp(54px, 17vh, 72px);
-      border-radius: 50%;
-      background: radial-gradient(circle, #0b0c0f 55%, #23262f 100%);
-      border: 2px solid #090a0d;
-      box-shadow:
-        inset 0 5px 12px rgba(0, 0, 0, 0.9),
-        0 1px 0 rgba(255, 255, 255, 0.08);
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-    }
-    .analog-l { right: 8%; }
-    .analog-r { left: 8%; }
-
-    .analog-cap {
-      width: 74%;
-      height: 74%;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 42% 35%, #3c3f4a 0%, #1e2027 56%, #0f1014 100%);
-      border: 2px solid #2e313a;
-      box-shadow:
-        0 5px 10px rgba(0, 0, 0, 0.8),
-        inset 0 2px 5px rgba(255, 255, 255, 0.12);
-      display: grid;
-      place-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.25);
-    }
-
-    /* ===== CENTER BRIDGE: LEDs, BRANDING, SELECT, PS, START ===== */
-    .center-bridge {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 0 18px;
-    }
-
-    .led-strip {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .leds {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: #0d0e12;
-      border: 1px solid #2c2f38;
+      padding: 3px 12px;
       border-radius: 6px;
-      padding: 4px 10px;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
     .led-item {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
-      font-weight: 800;
-      color: #71717a;
+      font-size: 7.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.38);
     }
 
     .led-bar {
-      width: 11px;
-      height: 4px;
+      width: 9px;
+      height: 3.5px;
       border-radius: 2px;
-      background: #27272a;
-      transition: all 0.2s ease;
+      background: #27272d;
+      transition: all 0.25s ease;
     }
 
     .led-bar.on {
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444, 0 0 14px rgba(239, 68, 68, 0.8);
+      background: #ff3b30;
+      box-shadow: 0 0 7px #ff3b30, 0 0 14px rgba(255, 59, 48, 0.85);
     }
 
-    .ds3-brand {
-      text-align: center;
-      line-height: 1.15;
-    }
-    .ds3-brand .title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.24em;
-      color: #d4d4d8;
-    }
-    .ds3-brand .sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
+    .ds3-wordmark {
+      font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: 0.22em;
-      color: #71717a;
-      margin-top: 2px;
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.48);
+      white-space: nowrap;
     }
 
-    .mid-buttons {
+    .strip-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .room-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.62);
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e4e4e7;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .icon-btn:active { background: rgba(255, 255, 255, 0.16); }
+
+    /* ===== 3-COLUMN ERGONOMIC DECK ===== */
+    .deck {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr minmax(170px, 0.78fr) 1fr;
+      align-items: center;
+      padding: 4px clamp(12px, 3vw, 34px) 10px;
+      gap: 10px;
+    }
+
+    .zone {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      margin: 4px 0;
+      height: 100%;
     }
 
-    .mid-btn-group {
+    /* Recessed Circular Control Wells */
+    .control-well {
+      position: relative;
+      width: clamp(156px, 54vh, 214px);
+      height: clamp(156px, 54vh, 214px);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 42%, #0c0d11 0%, #14161c 68%, #1e212a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow:
+        inset 0 10px 22px rgba(0, 0, 0, 0.85),
+        inset 0 -3px 8px rgba(255, 255, 255, 0.05),
+        0 1px 0 rgba(255, 255, 255, 0.07);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      align-items: center;
+      justify-items: center;
+      padding: clamp(8px, 2.2vh, 13px);
+    }
+
+    /* ===== LEFT: AUTHENTIC 4-PIECE PS3 D-PAD ===== */
+    .dpad-btn {
+      width: 100%;
+      height: 100%;
+      border: 1px solid #050608;
+      background: linear-gradient(180deg, #343844 0%, #1e2028 100%);
+      color: rgba(255, 255, 255, 0.58);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 4px 8px rgba(0, 0, 0, 0.72);
+      transition: transform 0.05s ease, background 0.05s ease, color 0.05s ease, box-shadow 0.05s ease;
+    }
+
+    .dpad-btn svg {
+      width: 38%;
+      height: 38%;
+      fill: currentColor;
+    }
+
+    .dpad-up {
+      grid-column: 2; grid-row: 1;
+      clip-path: polygon(10% 0%, 90% 0%, 90% 66%, 50% 100%, 10% 66%);
+      border-radius: 8px 8px 2px 2px;
+      padding-bottom: 18%;
+    }
+    .dpad-down {
+      grid-column: 2; grid-row: 3;
+      clip-path: polygon(10% 34%, 50% 0%, 90% 34%, 90% 100%, 10% 100%);
+      border-radius: 2px 2px 8px 8px;
+      padding-top: 18%;
+    }
+    .dpad-left {
+      grid-column: 1; grid-row: 2;
+      clip-path: polygon(0% 10%, 66% 10%, 100% 50%, 66% 90%, 0% 90%);
+      border-radius: 8px 2px 2px 8px;
+      padding-right: 18%;
+    }
+    .dpad-right {
+      grid-column: 3; grid-row: 2;
+      clip-path: polygon(34% 10%, 100% 10%, 100% 90%, 34% 90%, 0% 50%);
+      border-radius: 2px 8px 8px 2px;
+      padding-left: 18%;
+    }
+
+    .dpad-center-cap {
+      grid-column: 2; grid-row: 2;
+      width: 52%;
+      height: 52%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #0b0c10 40%, #1a1d24 100%);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .dpad-btn.pressed,
+    .dpad-btn:active {
+      transform: scale(0.92);
+      background: linear-gradient(180deg, #4b5060 0%, #262933 100%);
+      color: var(--gold);
+      box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.85);
+    }
+
+    /* ===== CENTER BRIDGE ===== */
+    .center-bridge {
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      justify-content: space-between;
+      padding: clamp(10px, 3.5vh, 22px) 0 4px;
     }
 
-    .mid-btn-group span {
+    .mid-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .mid-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mid-item label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #a1a1aa;
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.42);
     }
 
     .select-btn {
-      width: 34px;
-      height: 13px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, #32353f 0%, #17181d 100%);
-      border: 1.5px solid #090a0d;
-      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      cursor: pointer;
+      width: 30px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid #050507;
+      background: linear-gradient(180deg, #353844 0%, #171920 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 4px rgba(0, 0, 0, 0.7);
     }
 
     .start-btn {
-      width: 44px;
-      height: 22px;
+      width: 38px;
+      height: 20px;
       border: none;
-      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
-      clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
       cursor: pointer;
-      filter: drop-shadow(0 3px 0 #713f12) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65));
+      background: linear-gradient(180deg, #fde047 0%, #d4a017 100%);
+      clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
       transition: transform 0.06s ease, filter 0.06s ease;
     }
-
     .start-btn.pressed,
     .start-btn:active {
-      transform: scale(0.90) translateY(2px);
-      filter: drop-shadow(0 1px 0 #713f12) brightness(1.12);
+      transform: scale(0.88);
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.7)) brightness(1.1);
     }
 
+    /* Iconic Glossy PS Home Button */
     .ps-home {
-      width: 48px;
-      height: 48px;
+      width: clamp(46px, 14.5vh, 56px);
+      height: clamp(46px, 14.5vh, 56px);
       border-radius: 50%;
-      background: radial-gradient(circle at 38% 30%, #3d404c 0%, #16171d 65%, #090a0d 100%);
-      border: 2.5px solid #2e313a;
+      background:
+        radial-gradient(circle at 36% 28%, #474b59 0%, #1b1d25 56%, #0b0c10 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
       box-shadow:
-        0 4px 10px rgba(0, 0, 0, 0.8),
-        inset 0 2px 2px rgba(255, 255, 255, 0.18);
+        0 6px 14px rgba(0, 0, 0, 0.8),
+        inset 0 2px 2px rgba(255, 255, 255, 0.2);
       display: grid;
       place-items: center;
       font-family: 'Archivo Black', sans-serif;
       font-size: 13px;
-      color: #d4d4d8;
       letter-spacing: -0.04em;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      color: rgba(255, 255, 255, 0.72);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
     }
-
-    .ps-home.connected {
-      border-color: #22c55e;
-      box-shadow:
-        0 0 14px rgba(34, 197, 94, 0.6),
-        0 4px 10px rgba(0, 0, 0, 0.8),
-        inset 0 2px 4px rgba(34, 197, 94, 0.25);
-      color: #ffffff;
-    }
-
     .ps-home span { color: var(--red); }
-
-    .bridge-hint {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #71717a;
-      text-align: center;
+    .ps-home.connected {
+      border-color: rgba(34, 197, 94, 0.8);
+      color: #ffffff;
+      box-shadow:
+        0 0 18px rgba(34, 197, 94, 0.45),
+        0 6px 14px rgba(0, 0, 0, 0.8),
+        inset 0 2px 6px rgba(34, 197, 94, 0.18);
     }
 
-    /* ===== RIGHT: AUTHENTIC GLOSSY PS3 FACE BUTTONS ===== */
-    .ps-btn {
-      width: clamp(44px, 14.5vh, 58px);
-      height: clamp(44px, 14.5vh, 58px);
-      border-radius: 50%;
-      border: 2px solid #08090c;
-      background:
-        radial-gradient(circle at 35% 28%, #4b4f5c 0%, #20222a 55%, #0d0e12 100%);
-      box-shadow:
-        0 5px 10px rgba(0, 0, 0, 0.85),
-        inset 0 2px 2px rgba(255, 255, 255, 0.24),
-        inset 0 -3px 6px rgba(0, 0, 0, 0.65);
+    /* Twin Concave Analog Thumbsticks (Neatly Tucked in Center Bridge Bottom) */
+    .sticks-row {
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0px;
+      gap: clamp(22px, 5vw, 40px);
+    }
+
+    .stick-well {
+      width: clamp(54px, 18vh, 72px);
+      height: clamp(54px, 18vh, 72px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #07080a 56%, #1f222b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow:
+        inset 0 6px 12px rgba(0, 0, 0, 0.92),
+        0 1px 0 rgba(255, 255, 255, 0.07);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .stick-cap {
+      width: 74%;
+      height: 74%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 42% 34%, #3c404d 0%, #1c1e25 58%, #0e0f13 100%);
+      border: 1.5px solid #2e323e;
+      box-shadow:
+        0 6px 12px rgba(0, 0, 0, 0.85),
+        inset 0 2px 4px rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.24);
+    }
+
+    /* ===== RIGHT: PURE PIANO-BLACK CONVEX PS3 FACE BUTTONS ===== */
+    .ps-btn {
+      position: relative;
+      width: clamp(50px, 16.5vh, 66px);
+      height: clamp(50px, 16.5vh, 66px);
+      border-radius: 50%;
+      border: 1.5px solid #06070a;
+      background:
+        radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 56%),
+        radial-gradient(circle at 50% 60%, #272a34 0%, #13151b 68%, #090a0e 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.88),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.7);
+      display: grid;
+      place-items: center;
       cursor: pointer;
       transition: transform 0.05s ease, box-shadow 0.05s ease, border-color 0.05s ease;
     }
 
     .ps-btn svg {
-      width: 58%;
-      height: 58%;
-      filter: drop-shadow(0 0 4px currentColor);
-    }
-
-    .ps-btn .btn-lbl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 6.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      line-height: 1;
-      opacity: 0.82;
-      margin-top: -1px;
+      width: 56%;
+      height: 56%;
+      filter: drop-shadow(0 0 5px currentColor);
     }
 
     .btn-tri { grid-column: 2; grid-row: 1; color: var(--green); }
@@ -634,19 +614,19 @@
 
     .ps-btn.pressed,
     .ps-btn:active {
-      transform: scale(0.89) translateY(3px);
+      transform: scale(0.91) translateY(2px);
       border-color: currentColor;
       box-shadow:
-        0 0 18px currentColor,
+        0 0 22px currentColor,
         0 1px 4px rgba(0, 0, 0, 0.9),
-        inset 0 2px 8px rgba(0, 0, 0, 0.8);
+        inset 0 3px 10px rgba(0, 0, 0, 0.85);
     }
 
     /* Manual Room Entry Overlay */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(9, 9, 11, 0.94);
+      background: rgba(9, 10, 14, 0.94);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -656,27 +636,28 @@
     .overlay.hidden { display: none; }
 
     .overlay-card {
-      background: #fffdf5;
-      color: #09090b;
-      border: 3.5px solid #09090b;
+      background: #14161d;
+      color: #f4f4f5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
-      box-shadow: 6px 6px 0 #000;
-      padding: 22px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7);
+      padding: 24px;
       max-width: 340px;
       width: 100%;
       text-align: center;
     }
 
     .overlay-card h2 {
-      font-family: 'Archivo Black', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
       margin: 0 0 8px;
-      font-size: 20px;
     }
 
     .overlay-card p {
       font-size: 13px;
-      color: #52525b;
-      margin: 0 0 14px;
+      color: #9ca3af;
+      margin: 0 0 16px;
     }
 
     .code-input {
@@ -688,74 +669,90 @@
       text-transform: uppercase;
       letter-spacing: 0.25em;
       padding: 10px;
-      border: 3px solid #09090b;
+      background: #0b0c10;
+      color: #fafafa;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .connect-btn {
       width: 100%;
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 15px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       padding: 12px;
-      background: var(--sun);
-      color: #09090b;
-      border: 3px solid #09090b;
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 #09090b;
+      background: #fafafa;
+      color: #090a0e;
+      border: none;
+      border-radius: 999px;
       cursor: pointer;
     }
   </style>
 </head>
 
 <body>
-  <!-- Wajib Putar HP ke Mode Landscape -->
+  <!-- Mandatory Portrait Gate -->
   <div id="rotate-overlay">
-    <div class="rotate-phone-wrap">
-      <svg class="rotate-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+    <div class="rotate-ring">
+      <svg class="rotate-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"></rect>
         <line x1="12" y1="18" x2="12.01" y2="18"></line>
       </svg>
     </div>
-    <h1>PUTAR HP KE MODE LANDSCAPE</h1>
-    <p>Wajib posisi mendatar agar tampilan <b>Stik PS3 DualShock 3</b> pas dan nyaman digenggam dengan dua tangan.</p>
+    <h1>PUTAR HP KE LANDSCAPE</h1>
+    <p>Wajib posisi mendatar agar tata letak DualShock 3 presisi dan nyaman digenggam.</p>
     <button id="btn-lock-landscape" type="button" class="lock-landscape-btn">
-      ⛶ KUNCI LANDSCAPE &amp; LAYAR PENUH
+      Kunci Landscape &amp; Layar Penuh
     </button>
   </div>
 
-  <!-- Landscape DualShock 3 Stage -->
+  <!-- Full-Viewport DualShock 3 Satin-Black Faceplate -->
   <div class="ps3-stage">
-    <header class="topbar">
-      <div class="top-left">
-        <span class="brand-mini"><span>/</span>stroop</span>
-        <span id="status-pill" class="status-pill">
-          <span class="dot"></span>
-          <span id="status-text">MENGHUBUNGKAN...</span>
-        </span>
-      </div>
-      <div class="top-right">
-        <span id="room-badge" class="room-pill">ROOM: ----</span>
-        <button id="btn-reconnect" type="button" class="mini-btn" aria-label="Sambung ulang">↻</button>
-        <button id="btn-fs" type="button" class="mini-btn" aria-label="Layar penuh">⛶</button>
-      </div>
-    </header>
+    <div class="ds3-faceplate" role="group" aria-label="DualShock 3 Virtual Controller">
+      <div class="shoulder-rail shoulder-l">L1</div>
+      <div class="shoulder-rail shoulder-r">R1</div>
 
-    <main class="ds3-wrap">
-      <div class="ds3" role="group" aria-label="Kontroler PS3 DualShock 3">
-        <div class="shoulder shoulder-l">L1</div>
-        <div class="shoulder shoulder-r">R1</div>
+      <!-- Top Hardware Strip -->
+      <header class="hw-strip">
+        <div class="strip-left">
+          <span class="brand-mini"><span>/</span>stroop</span>
+          <span id="status-pill" class="status-pill">
+            <span class="dot"></span>
+            <span id="status-text">MENGHUBUNGKAN...</span>
+          </span>
+        </div>
 
-        <!-- LEFT WING: D-PAD & L3 ANALOG -->
-        <section class="wing">
-          <div class="dish" aria-label="Tombol Arah D-Pad">
+        <div class="hw-center">
+          <div class="leds" aria-label="Indikator Player">
+            <div class="led-item">1<div id="led-1" class="led-bar"></div></div>
+            <div class="led-item">2<div class="led-bar"></div></div>
+            <div class="led-item">3<div class="led-bar"></div></div>
+            <div class="led-item">4<div class="led-bar"></div></div>
+          </div>
+          <span class="ds3-wordmark">DUALSHOCK 3 · SIXAXIS</span>
+        </div>
+
+        <div class="strip-right">
+          <span id="room-badge" class="room-pill">ROOM: ----</span>
+          <button id="btn-reconnect" type="button" class="icon-btn" aria-label="Sambung ulang" title="Sambung ulang">↻</button>
+          <button id="btn-fs" type="button" class="icon-btn" aria-label="Layar penuh" title="Layar penuh">⛶</button>
+        </div>
+      </header>
+
+      <!-- 3-Column Ergonomic Deck -->
+      <main class="deck">
+        <!-- LEFT: 4-Piece PlayStation D-Pad -->
+        <section class="zone">
+          <div class="control-well" aria-label="Tombol Arah D-Pad">
             <button type="button" class="dpad-btn dpad-up" data-act="up" aria-label="Atas / Loncat">
               <svg viewBox="0 0 24 24"><path d="M12 6l7 10H5z"/></svg>
             </button>
             <button type="button" class="dpad-btn dpad-left" data-act="left" aria-label="Kiri">
               <svg viewBox="0 0 24 24"><path d="M6 12l10-7v14z"/></svg>
             </button>
-            <div class="dpad-core" aria-hidden="true"></div>
+            <div class="dpad-center-cap" aria-hidden="true"></div>
             <button type="button" class="dpad-btn dpad-right" data-act="right" aria-label="Kanan">
               <svg viewBox="0 0 24 24"><path d="M18 12L8 19V5z"/></svg>
             </button>
@@ -763,76 +760,57 @@
               <svg viewBox="0 0 24 24"><path d="M12 18L5 8h14z"/></svg>
             </button>
           </div>
-          <div class="analog-wrap analog-l" aria-hidden="true">
-            <div class="analog-cap">L3</div>
-          </div>
         </section>
 
-        <!-- CENTER BRIDGE: LEDs, BRAND, SELECT, PS HOME, START -->
+        <!-- CENTER: SELECT / START, PS HOME, TWIN ANALOG STICKS -->
         <section class="center-bridge">
-          <div class="led-strip">
-            <div class="leds">
-              <div class="led-item"><span>1</span><div id="led-1" class="led-bar"></div></div>
-              <div class="led-item"><span>2</span><div class="led-bar"></div></div>
-              <div class="led-item"><span>3</span><div class="led-bar"></div></div>
-              <div class="led-item"><span>4</span><div class="led-bar"></div></div>
-            </div>
-            <div class="ds3-brand">
-              <div class="title">DUALSHOCK 3</div>
-              <div class="sub">SIXAXIS</div>
-            </div>
-          </div>
-
-          <div class="mid-buttons">
-            <div class="mid-btn-group">
+          <div class="mid-controls">
+            <div class="mid-item">
               <button type="button" class="select-btn" aria-label="Select" disabled></button>
-              <span>SELECT</span>
+              <label>SELECT</label>
             </div>
-            <div id="ps-home" class="ps-home" aria-hidden="true"><span>/</span>S</div>
-            <div class="mid-btn-group">
+            <div class="mid-item">
               <button type="button" class="start-btn" data-key="START" aria-label="Start"></button>
-              <span style="color:#fde047;">START</span>
+              <label style="color: var(--gold);">START</label>
             </div>
           </div>
 
-          <div class="bridge-hint">TEKAN START UNTUK MULAI</div>
+          <div id="ps-home" class="ps-home" aria-hidden="true"><span>/</span>S</div>
+
+          <div class="sticks-row" aria-hidden="true">
+            <div class="stick-well"><div class="stick-cap">L3</div></div>
+            <div class="stick-well"><div class="stick-cap">R3</div></div>
+          </div>
         </section>
 
-        <!-- RIGHT WING: PS3 FACE BUTTONS & R3 ANALOG -->
-        <section class="wing">
-          <div class="dish" aria-label="Tombol Aksi PS3">
+        <!-- RIGHT: Pure Piano-Black Convex PlayStation Buttons -->
+        <section class="zone">
+          <div class="control-well" aria-label="Tombol Aksi PS3">
             <button type="button" class="ps-btn btn-tri" data-key="TRIANGLE" aria-label="Segitiga Hijau">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M12 4.5L4.2 18.5h15.6L12 4.5z"/></svg>
-              <span class="btn-lbl">HIJAU</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M12 4.5L4 18.8h16L12 4.5z"/></svg>
             </button>
             <button type="button" class="ps-btn btn-sq" data-key="SQUARE" aria-label="Kotak Pink">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.2"/></svg>
-              <span class="btn-lbl">PINK</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="4.8" y="4.8" width="14.4" height="14.4" rx="1.2"/></svg>
             </button>
             <button type="button" class="ps-btn btn-cir" data-key="CIRCLE" aria-label="Lingkaran Merah">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7"><circle cx="12" cy="12" r="7.5"/></svg>
-              <span class="btn-lbl">MERAH</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="7.6"/></svg>
             </button>
             <button type="button" class="ps-btn btn-crs" data-key="CROSS" aria-label="Silang Biru">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-              <span class="btn-lbl">BIRU</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg>
             </button>
           </div>
-          <div class="analog-wrap analog-r" aria-hidden="true">
-            <div class="analog-cap">R3</div>
-          </div>
         </section>
-      </div>
-    </main>
+      </main>
+    </div>
   </div>
 
-  <!-- Modal input kode manual jika dibuka tanpa QR -->
+  <!-- Manual Room Entry Overlay -->
   <div id="room-overlay" class="overlay hidden">
     <div class="overlay-card">
       <h2>DUALSHOCK 3 VIRTUAL</h2>
       <p>Masukkan 4 huruf kode ruang yang tampil di layar laptop / Smart Board.</p>
       <input id="room-input" class="code-input" maxlength="4" placeholder="ABCD" autocomplete="off" />
-      <button id="btn-join" type="button" class="connect-btn">SAMBUNGKAN STIK →</button>
+      <button id="btn-join" type="button" class="connect-btn">Sambungkan Stik</button>
     </div>
   </div>
 
@@ -905,7 +883,7 @@
         conn = peer.connect(`${PEER_PREFIX}${roomCode}`, { reliable: true });
 
         conn.on('open', () => {
-          setStatus('connected', 'TERHUBUNG ✓');
+          setStatus('connected', 'TERHUBUNG');
           buzz(32);
           pingTimer = setInterval(() => {
             if (conn && conn.open) {
@@ -944,7 +922,6 @@
       }
     }
 
-    // Bind instant pointerdown for zero-delay touch response
     document.querySelectorAll('[data-key]').forEach((btn) => {
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
@@ -994,7 +971,6 @@
       connectToRoom(roomInput.value);
     });
 
-    // Keep phone screen awake during gameplay
     if ('wakeLock' in navigator) {
       navigator.wakeLock.request('screen').catch(() => {});
       document.addEventListener('visibilitychange', () => {
