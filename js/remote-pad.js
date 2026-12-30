@@ -49,6 +49,23 @@ export function isRemotePadConnected() {
   return Boolean(activeConn && activeConn.open);
 }
 
+export function isRemotePadModalOpen() {
+  const modal = $('remote-pad-modal');
+  return Boolean(modal && !modal.classList.contains('hidden'));
+}
+
+export function updatePhysicalPadStatus(connected) {
+  const el = $('remote-ps3-status');
+  if (!el) return;
+  if (connected) {
+    el.textContent = '✓ Stik PS3 Asli Terhubung!';
+    el.className = 'font-mono text-[11px] font-extrabold text-[#15803d] bg-[#dcfce7] border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3 text-center';
+  } else {
+    el.textContent = 'Menunggu stik PS3... / Siap Layar Sentuh';
+    el.className = 'font-mono text-[11px] font-bold text-zinc-700 bg-zinc-100 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3 text-center';
+  }
+}
+
 function updateRemoteUI(status, detail = '') {
   const hudBtn = $('btn-remote-pad');
   const hudLabel = $('remote-pad-label');
@@ -60,7 +77,7 @@ function updateRemoteUI(status, detail = '') {
     hudBtn.style.background = connected ? '#dcfce7' : '#ffffff';
   }
   if (hudLabel) {
-    hudLabel.textContent = connected ? 'STIK HP ✓' : 'STIK HP';
+    hudLabel.textContent = connected ? 'STIK HP ✓' : 'KONTROLER';
   }
   if (statusEl) {
     if (connected) {
@@ -97,8 +114,8 @@ function renderModalQr() {
   }
   new window.QRCode(qrBox, {
     text: url,
-    width: 210,
-    height: 210,
+    width: 184,
+    height: 184,
     colorDark: '#111113',
     colorLight: '#ffffff',
     correctLevel: window.QRCode.CorrectLevel.M,
@@ -215,10 +232,10 @@ export function initRemotePad(cb = {}) {
     sfx.tick();
     openRemotePadModal();
   });
-  $('btn-intro-remote-pad')?.addEventListener('click', (e) => {
+  $('btn-use-physical-pad')?.addEventListener('click', (e) => {
     e.stopPropagation();
     sfx.tick();
-    openRemotePadModal();
+    closeRemotePadModal();
   });
   $('btn-remote-pad-close')?.addEventListener('click', (e) => {
     e.stopPropagation();

@@ -102,9 +102,9 @@
       </div>
       <button id="btn-remote-pad" type="button"
         class="chip bg-white hover:bg-[#fde047] font-bold cursor-pointer whitespace-nowrap"
-        title="Scan QR untuk jadikan HP sebagai Stik PS3">
-        <span>📱</span>
-        <span id="remote-pad-label">STIK HP</span>
+        title="Pilih Stik PS3 Asli atau Scan QR HP">
+        <span>🎮</span>
+        <span id="remote-pad-label">KONTROLER</span>
       </button>
       <button id="btn-bgm" type="button"
         class="chip bg-[#fde047] hover:bg-[#ef4444] hover:text-white font-bold cursor-pointer whitespace-nowrap">
@@ -188,11 +188,6 @@
               <polygon points="5 3 19 12 5 21 5 3"/>
             </svg>
             <span>MODE DEMO 3 SOAL</span>
-          </button>
-          <button id="btn-intro-remote-pad" type="button"
-            class="id-action-btn bg-white hover:bg-[#fde047] text-zinc-900 !rounded-full !px-5 !py-3 text-xs md:text-sm"
-            title="Scan QR untuk jadikan HP sebagai Stik PS3">
-            <span>📱 STIK HP (QR)</span>
           </button>
           <button id="btn-intro-start" type="button" class="cmd-pill group" title="Mulai Tes Resmi">
             <span class="flex items-center gap-2.5">
@@ -491,36 +486,76 @@
   <div id="edge-danger" class="fixed inset-0 z-30 pointer-events-none opacity-0 transition-opacity duration-100"></div>
   <div id="flash" class="fixed inset-0 z-50 pointer-events-none opacity-0"></div>
 
-  <!-- MODAL QR STIK HP (VIRTUAL PS3 CONTROLLER) -->
+  <!-- MODAL PILIH KONTROLER: STIK PS3 ASLI vs SCAN QR HP -->
   <div id="remote-pad-modal"
-    class="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-sm flex items-center justify-center hidden p-4">
+    class="fixed inset-0 z-50 bg-zinc-950/70 backdrop-blur-sm flex items-center justify-center hidden p-4">
     <div
-      class="bg-[#fffdf5] border-[3px] border-zinc-900 shadow-[8px_8px_0_#111113] rounded-2xl max-w-sm w-full overflow-hidden">
-      <div class="bg-[#dc2626] text-white px-5 py-3 border-b-[3px] border-zinc-900 flex items-center justify-between gap-2">
-        <span class="font-display font-black text-sm uppercase tracking-wider">📱 STIK PS3 DI HP</span>
-        <span id="remote-pad-code"
-          class="font-mono text-xs font-black bg-[#fde047] text-zinc-900 px-2.5 py-0.5 rounded-full border-2 border-zinc-900">----</span>
+      class="bg-[#fffdf5] border-[3px] border-zinc-900 shadow-[10px_10px_0_#111113] rounded-2xl max-w-2xl w-full overflow-hidden">
+      <div class="bg-[#dc2626] text-white px-5 py-3.5 border-b-[3px] border-zinc-900 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="font-display font-black text-base uppercase tracking-wider">🎮 PILIH KONTROLER BERMAIN</span>
+          <span id="remote-pad-code"
+            class="font-mono text-xs font-black bg-[#fde047] text-zinc-900 px-2.5 py-0.5 rounded-full border-2 border-zinc-900">----</span>
+        </div>
+        <button id="btn-remote-pad-close" type="button"
+          class="font-mono text-xs font-black bg-white/95 hover:bg-[#fde047] text-zinc-900 px-2.5 py-1 rounded-lg border-2 border-zinc-900 cursor-pointer"
+          aria-label="Tutup modal kontroler">✕</button>
       </div>
-      <div class="p-5 text-center">
-        <p class="text-xs font-bold text-zinc-700 leading-snug mb-3">
-          Scan QR ini pakai kamera HP untuk membuka <b>Stik PS3 Virtual</b> tanpa install aplikasi.
-        </p>
-        <div class="inline-flex items-center justify-center p-3 bg-white border-[3px] border-zinc-900 rounded-2xl shadow-[4px_4px_0_#111113]">
-          <div id="remote-pad-qr" class="w-[210px] h-[210px] flex items-center justify-center font-mono text-xs text-zinc-500"></div>
+
+      <div class="p-5 grid sm:grid-cols-2 gap-4 items-stretch">
+        <!-- OPSI 1: STIK PS3 ASLI / LAYAR SENTUH -->
+        <div class="bg-white border-[3px] border-zinc-900 rounded-2xl shadow-[4px_4px_0_#111113] p-4 flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block font-mono text-[10px] font-black uppercase tracking-wider bg-zinc-900 text-[#fde047] px-2.5 py-0.5 rounded-full">
+              OPSI 1 · LANGSUNG
+            </span>
+            <h3 class="font-display font-black text-lg text-zinc-900 mt-2 leading-tight">
+              Stik PS3 Asli / Layar Sentuh
+            </h3>
+            <p class="text-xs font-semibold text-zinc-600 leading-relaxed mt-1.5">
+              Colok stik PS3 (USB/Bluetooth) lalu tekan tombol apa saja, atau langsung main pakai layar sentuh / keyboard.
+            </p>
+            <div class="flex items-center justify-center gap-2 mt-4 py-3 bg-[#faf8f5] border-2 border-zinc-900 rounded-xl">
+              <span class="w-9 h-9 rounded-full bg-[#16a34a] text-white border-2 border-zinc-900 grid place-items-center font-black text-sm">△</span>
+              <span class="w-9 h-9 rounded-full bg-[#dc2626] text-white border-2 border-zinc-900 grid place-items-center font-black text-sm">○</span>
+              <span class="w-9 h-9 rounded-full bg-[#2563eb] text-white border-2 border-zinc-900 grid place-items-center font-black text-sm">✕</span>
+              <span class="w-9 h-9 rounded-full bg-[#db2777] text-white border-2 border-zinc-900 grid place-items-center font-black text-sm">□</span>
+            </div>
+            <div id="remote-ps3-status"
+              class="font-mono text-[11px] font-bold text-zinc-700 bg-zinc-100 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3 text-center">
+              Menunggu stik PS3... / Siap Layar Sentuh
+            </div>
+          </div>
+          <button id="btn-use-physical-pad" type="button"
+            class="id-action-btn bg-[#fde047] hover:bg-[#fbbf24] text-zinc-900 w-full text-xs">
+            GUNAKAN STIK PS3 / LAYAR →
+          </button>
         </div>
-        <p id="remote-pad-url" class="font-mono text-[10px] font-bold text-zinc-500 mt-3 break-all"></p>
-        <div id="remote-pad-status"
-          class="font-mono text-xs font-bold text-zinc-600 bg-zinc-100 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3">
-          Menyiapkan saluran Stik HP...
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 mt-4">
+
+        <!-- OPSI 2: SCAN QR PAKAI HP (STIK PS3 VIRTUAL) -->
+        <div class="bg-white border-[3px] border-zinc-900 rounded-2xl shadow-[4px_4px_0_#111113] p-4 flex flex-col justify-between gap-3 text-center">
+          <div>
+            <span class="inline-block font-mono text-[10px] font-black uppercase tracking-wider bg-[#dc2626] text-white px-2.5 py-0.5 rounded-full">
+              OPSI 2 · TANPA STIK FISIK
+            </span>
+            <h3 class="font-display font-black text-lg text-zinc-900 mt-2 leading-tight">
+              Scan QR Pakai HP
+            </h3>
+            <p class="text-xs font-semibold text-zinc-600 leading-snug mt-1">
+              Scan QR pakai kamera HP, putar HP mendatar (<b>landscape</b>), langsung jadi Stik PS3!
+            </p>
+            <div class="inline-flex items-center justify-center p-2.5 bg-white border-[3px] border-zinc-900 rounded-2xl shadow-[3px_3px_0_#111113] mt-3">
+              <div id="remote-pad-qr" class="w-[184px] h-[184px] flex items-center justify-center font-mono text-xs text-zinc-500"></div>
+            </div>
+            <p id="remote-pad-url" class="font-mono text-[9.5px] font-bold text-zinc-500 mt-2 break-all"></p>
+            <div id="remote-pad-status"
+              class="font-mono text-[11px] font-bold text-zinc-600 bg-zinc-100 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-2">
+              Menyiapkan saluran Stik HP...
+            </div>
+          </div>
           <button id="btn-remote-pad-refresh" type="button"
             class="id-action-btn bg-white hover:bg-zinc-100 text-zinc-900 w-full text-xs">
-            ↻ Kode Baru
-          </button>
-          <button id="btn-remote-pad-close" type="button"
-            class="id-action-btn bg-[#fde047] hover:bg-[#fbbf24] text-zinc-900 w-full text-xs">
-            Tutup
+            ↻ Buat Kode QR Baru
           </button>
         </div>
       </div>
@@ -583,7 +618,7 @@
   </div>
 
   <script src="js/html2canvas.min.js"></script>
-  <script type="module" src="js/game-main.js?v=146"></script>
+  <script type="module" src="js/game-main.js?v=147"></script>
 </body>
 
 </html>

@@ -1,12 +1,12 @@
 import { $, CONFIG, gamepadState, getPsStyle, state, vision, now, later } from './config.js';
 import { setChip, hitKey } from './ui.js';
 import { bgm, sfx, voice } from './audio.js';
-import { pollGamepad, refreshPadUI, toggleDiagModal, initGamepadEvents, setGamepadHandlers } from './gamepad.js';
+import { pollGamepad, padConnected, refreshPadUI, toggleDiagModal, initGamepadEvents, setGamepadHandlers } from './gamepad.js';
 import { initVision, pumpVision, setVisionHandlers } from './vision.js';
 import { renderCanvas } from './calib.js';
 import { renderHudIdentityChip, hasValidIdentity } from './identity.js';
 import { showIntro, tickIntro, startCountdown, startDemoMode, exitDemoMode, prematureResponse, handlePadResponse, tickTrial, tickResult, showSharedResult, resetGame, onSwipe, advanceFromStageClear, skipCurrentTest, debugTriggerKinPose, preloadBeatPose, downloadResultCard } from './game.js';
-import { initRemotePad, closeRemotePadModal } from './remote-pad.js';
+import { initRemotePad, openRemotePadModal, closeRemotePadModal, isRemotePadModalOpen, isRemotePadConnected, updatePhysicalPadStatus } from './remote-pad.js';
 import { sendSubwayAction } from './games/kinestetik.js';
 
 function handleIntroPadPress(btn) {
@@ -32,6 +32,12 @@ function onButtonDown(btn, t) {
   const { BTN, TEST_BUTTONS } = gamepadState;
   sfx.init();
   if (bgm.enabled && !bgm.started) bgm.play();
+
+  if (isRemotePadModalOpen()) {
+    sfx.good();
+    closeRemotePadModal();
+    return;
+  }
 
   switch (state.phase) {
     case 'intro-pad':
@@ -67,6 +73,7 @@ function loop() {
   }
 
   setChip('chip-hand', vision.handVisible, vision.handVisible ? 'HAND ✓' : 'HAND ✕');
+  if (isRemotePadModalOpen()) updatePhysicalPadStatus(padConnected());
   bgm.syncPhase(state.phase);
   refreshPadUI();
   renderCanvas();
@@ -256,6 +263,10 @@ if (qs.has('r')) {
       }
     },
   });
+
+  if (!padConnected() && !isRemotePadConnected()) {
+    openRemotePadModal();
+  }
 
   // Preload A-Frame 3D stage BeatPose di latar belakang agar pas masuk Kinestetik tidak ada lag/stutter sama sekali
   setTimeout(() => {
