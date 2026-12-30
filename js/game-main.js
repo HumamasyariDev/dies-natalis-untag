@@ -6,6 +6,8 @@ import { initVision, pumpVision, setVisionHandlers } from './vision.js';
 import { renderCanvas } from './calib.js';
 import { renderHudIdentityChip, hasValidIdentity } from './identity.js';
 import { showIntro, tickIntro, startCountdown, startDemoMode, exitDemoMode, prematureResponse, handlePadResponse, tickTrial, tickResult, showSharedResult, resetGame, onSwipe, advanceFromStageClear, skipCurrentTest, debugTriggerKinPose, preloadBeatPose, downloadResultCard } from './game.js';
+import { initRemotePad, closeRemotePadModal } from './remote-pad.js';
+import { sendSubwayAction } from './games/kinestetik.js';
 
 function handleIntroPadPress(btn) {
   const { BTN } = gamepadState;
@@ -172,6 +174,11 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (e.key === 'Escape') {
+    const remoteModal = $('remote-pad-modal');
+    if (remoteModal && !remoteModal.classList.contains('hidden')) {
+      closeRemotePadModal();
+      return;
+    }
     if (gamepadState.diagModalOpen) {
       toggleDiagModal(false);
       return;
@@ -234,6 +241,21 @@ if (qs.has('r')) {
   renderHudIdentityChip();
   showIntro('visual');
   bgm.syncPhase(state.phase);
+
+  initRemotePad({
+    onButtonKey: (key) => {
+      const btn = gamepadState.BTN[key];
+      if (btn != null) onButtonDown(btn, now());
+    },
+    onAction: (action) => {
+      if (state.phase === 'stim-kin') sendSubwayAction(action);
+    },
+    onStatusChange: (connected) => {
+      if (connected && state.phase === 'intro-pad') {
+        state.practiceHint = '📱 Stik HP terhubung! Coba tekan tombol atau tekan START di HP.';
+      }
+    },
+  });
 
   // Preload A-Frame 3D stage BeatPose di latar belakang agar pas masuk Kinestetik tidak ada lag/stutter sama sekali
   setTimeout(() => {

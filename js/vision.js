@@ -209,8 +209,8 @@ export async function initVision() {
     pose.setOptions({
       modelComplexity: 0,
       smoothLandmarks: true,
-      minDetectionConfidence: 0.50,
-      minTrackingConfidence: 0.50,
+      minDetectionConfidence: 0.55,
+      minTrackingConfidence: 0.55,
     });
     pose.onResults(onPoseResults);
     await pose.initialize();

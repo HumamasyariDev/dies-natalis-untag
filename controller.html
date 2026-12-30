@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Stik PS3 Virtual — Stroop's Paradox</title>
+  <meta name="theme-color" content="#111113" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    :root {
+      --bg: #111113;
+      --shell: #1d1e24;
+      --shell-hi: #2a2c35;
+      --ink: #09090b;
+      --cream: #fffdf5;
+      --sun: #fde047;
+      --red: #dc2626;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --pink: #db2777;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      touch-action: manipulation;
+    }
+
+    .app {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      background: radial-gradient(circle at 50% 0%, #27272f 0%, #111113 72%);
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .brand-tag span { color: var(--red); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 2px solid #000;
+      background: #fef08a;
+      color: #111113;
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .status-pill.connected {
+      background: #4ade80;
+      color: #052e16;
+    }
+
+    .status-pill.error {
+      background: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      background: #27272a;
+      color: #fff;
+      border: 2px solid #52525b;
+      border-radius: 10px;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    .mini-btn:active { transform: translateY(1px); }
+
+    /* Controller Deck */
+    .deck {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 14px;
+      min-height: 0;
+      padding-top: 8px;
+    }
+
+    /* Portrait layout fallback */
+    @media (orientation: portrait) {
+      .deck {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto auto;
+        gap: 14px;
+        justify-items: center;
+      }
+      .dpad-zone { order: 3; }
+      .center-zone { order: 2; }
+      .ps-zone { order: 1; }
+    }
+
+    /* Left D-Pad (Pelari 3D Fallback) */
+    .dpad-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .zone-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      grid-template-rows: repeat(3, 62px);
+      gap: 6px;
+    }
+
+    @media (orientation: portrait) {
+      .dpad {
+        grid-template-columns: repeat(3, 52px);
+        grid-template-rows: repeat(3, 52px);
+        gap: 5px;
+      }
+    }
+
+    .dpad-btn {
+      background: #27272f;
+      color: #f4f4f5;
+      border: 3px solid #09090b;
+      border-radius: 14px;
+      box-shadow: 0 5px 0 #09090b;
+      font-size: 22px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.06s ease;
+    }
+
+    .dpad-btn.pressed,
+    .dpad-btn:active {
+      transform: translateY(4px) scale(0.95);
+      box-shadow: 0 1px 0 #09090b;
+      background: var(--sun);
+      color: #111113;
+    }
+
+    .dpad-up    { grid-column: 2; grid-row: 1; }
+    .dpad-left  { grid-column: 1; grid-row: 2; }
+    .dpad-mid   { grid-column: 2; grid-row: 2; border-radius: 50%; background: #18181b; border: 2px solid #27272a; }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+    .dpad-down  { grid-column: 2; grid-row: 3; }
+
+    /* Center START & Room Pill */
+    .center-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .start-btn {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      background: var(--sun);
+      color: #111113;
+      border: 3.5px solid #09090b;
+      border-radius: 999px;
+      padding: 14px 30px;
+      box-shadow: 0 6px 0 #09090b;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+
+    .start-btn.pressed,
+    .start-btn:active {
+      transform: translateY(5px) scale(0.96);
+      box-shadow: 0 1px 0 #09090b;
+      background: #fbbf24;
+    }
+
+    .room-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #d4d4d8;
+      background: #18181b;
+      border: 2px solid #3f3f46;
+      border-radius: 10px;
+      padding: 5px 10px;
+    }
+
+    /* Right PS3 Diamond Buttons */
+    .ps-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ps-diamond {
+      display: grid;
+      grid-template-columns: repeat(3, clamp(72px, 19vw, 96px));
+      grid-template-rows: repeat(3, clamp(72px, 19vw, 96px));
+      gap: 6px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    @media (orientation: landscape) {
+      .ps-diamond {
+        grid-template-columns: repeat(3, clamp(66px, 14vh, 92px));
+        grid-template-rows: repeat(3, clamp(66px, 14vh, 92px));
+      }
+    }
+
+    .ps-btn {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      border: 3.5px solid #09090b;
+      box-shadow: 0 6px 0 #09090b;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.06s ease;
+    }
+
+    .ps-btn svg {
+      width: 44%;
+      height: 44%;
+    }
+
+    .ps-btn span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .ps-btn.pressed,
+    .ps-btn:active {
+      transform: translateY(5px) scale(0.91);
+      box-shadow: 0 1px 0 #09090b;
+      filter: brightness(1.18);
+    }
+
+    .btn-tri { grid-column: 2; grid-row: 1; background: var(--green); }
+    .btn-sq  { grid-column: 1; grid-row: 2; background: var(--pink); }
+    .btn-cir { grid-column: 3; grid-row: 2; background: var(--red); }
+    .btn-crs { grid-column: 2; grid-row: 3; background: var(--blue); }
+
+    /* Manual Room Entry Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .overlay.hidden { display: none; }
+
+    .overlay-card {
+      background: var(--cream);
+      color: var(--ink);
+      border: 3.5px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 #000;
+      padding: 22px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .overlay-card h2 {
+      font-family: 'Archivo Black', sans-serif;
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .overlay-card p {
+      font-size: 13px;
+      color: #52525b;
+      margin: 0 0 14px;
+    }
+
+    .code-input {
+      width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      padding: 10px;
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .connect-btn {
+      width: 100%;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 15px;
+      padding: 12px;
+      background: var(--sun);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-tag"><span>/</span>stroop</span>
+        <span id="status-pill" class="status-pill">
+          <span class="dot"></span>
+          <span id="status-text">MENGHUBUNGKAN...</span>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-reconnect" type="button" class="mini-btn">↻ Ulang</button>
+        <button id="btn-fs" type="button" class="mini-btn">⛶ Penuh</button>
+      </div>
+    </header>
+
+    <main class="deck">
+      <!-- KIRI: D-PAD UNTUK PELARI 3D (CADANGAN) -->
+      <section class="dpad-zone">
+        <span class="zone-label">Arah · Pelari 3D</span>
+        <div class="dpad">
+          <button type="button" class="dpad-btn dpad-up" data-act="up" aria-label="Loncat">▲</button>
+          <button type="button" class="dpad-btn dpad-left" data-act="left" aria-label="Kiri">◀</button>
+          <div class="dpad-mid" aria-hidden="true"></div>
+          <button type="button" class="dpad-btn dpad-right" data-act="right" aria-label="Kanan">▶</button>
+          <button type="button" class="dpad-btn dpad-down" data-act="down" aria-label="Nunduk">▼</button>
+        </div>
+      </section>
+
+      <!-- TENGAH: START & KODE RUANG -->
+      <section class="center-zone">
+        <button type="button" class="start-btn" data-key="START">▶ START</button>
+        <span id="room-badge" class="room-badge">ROOM: ----</span>
+      </section>
+
+      <!-- KANAN: TOMBOL STIK PS3 (DIAMOND LAYOUT) -->
+      <section class="ps-zone">
+        <span class="zone-label">Tombol PS3 · Visual &amp; Auditori</span>
+        <div class="ps-diamond">
+          <button type="button" class="ps-btn btn-tri" data-key="TRIANGLE" aria-label="Segitiga Hijau">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M12 4.5L4 19h16L12 4.5z"/></svg>
+            <span>HIJAU</span>
+          </button>
+          <button type="button" class="ps-btn btn-sq" data-key="SQUARE" aria-label="Kotak Pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+            <span>PINK</span>
+          </button>
+          <button type="button" class="ps-btn btn-cir" data-key="CIRCLE" aria-label="Lingkaran Merah">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="7.5"/></svg>
+            <span>MERAH</span>
+          </button>
+          <button type="button" class="ps-btn btn-crs" data-key="CROSS" aria-label="Silang Biru">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <span>BIRU</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal input kode manual jika dibuka tanpa QR -->
+  <div id="room-overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <h2>STIK PS3 VIRTUAL</h2>
+      <p>Masukkan 4 huruf kode ruang yang tampil di layar laptop / Smart Board.</p>
+      <input id="room-input" class="code-input" maxlength="4" placeholder="ABCD" autocomplete="off" />
+      <button id="btn-join" type="button" class="connect-btn">SAMBUNGKAN STIK →</button>
+    </div>
+  </div>
+
+  <script>
+    const PEER_PREFIX = 'stroop-pad-untag-';
+    const qs = new URLSearchParams(location.search);
+    let roomCode = (qs.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    let peer = null;
+    let conn = null;
+    let pingTimer = null;
+
+    const statusPill = document.getElementById('status-pill');
+    const statusText = document.getElementById('status-text');
+    const roomBadge = document.getElementById('room-badge');
+    const overlay = document.getElementById('room-overlay');
+    const roomInput = document.getElementById('room-input');
+
+    function setStatus(mode, text) {
+      statusPill.className = 'status-pill' + (mode ? ' ' + mode : '');
+      statusText.textContent = text;
+    }
+
+    function buzz(ms = 18) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {}
+    }
+
+    function connectToRoom(code) {
+      roomCode = code.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      if (roomCode.length < 4) {
+        overlay.classList.remove('hidden');
+        return;
+      }
+      overlay.classList.add('hidden');
+      roomBadge.textContent = `ROOM: ${roomCode}`;
+      setStatus('', 'MENGHUBUNGKAN...');
+
+      if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+      if (peer) { try { peer.destroy(); } catch (_) {} }
+
+      peer = new window.Peer(undefined, {
+        debug: 0,
+        config: {
+          iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+          ],
+        },
+      });
+
+      peer.on('open', () => {
+        conn = peer.connect(`${PEER_PREFIX}${roomCode}`, { reliable: true });
+
+        conn.on('open', () => {
+          setStatus('connected', 'TERHUBUNG ✓');
+          buzz(35);
+          pingTimer = setInterval(() => {
+            if (conn && conn.open) {
+              try { conn.send({ type: 'PING', ts: Date.now() }); } catch (_) {}
+            }
+          }, 3000);
+        });
+
+        conn.on('data', (msg) => {
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'PONG' && msg.ts) {
+            const rtt = Math.max(1, Date.now() - msg.ts);
+            setStatus('connected', `TERHUBUNG · ${rtt}ms`);
+          }
+        });
+
+        conn.on('close', () => {
+          setStatus('error', 'TERPUTUS');
+          if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+        });
+
+        conn.on('error', () => {
+          setStatus('error', 'GAGAL SAMBUNG');
+        });
+      });
+
+      peer.on('error', (err) => {
+        console.warn('[Controller] Peer error:', err);
+        setStatus('error', err.type === 'peer-unavailable' ? 'ROOM TIDAK DITEMUKAN' : 'KONEKSI ERROR');
+      });
+    }
+
+    function sendPayload(payload) {
+      if (conn && conn.open) {
+        try { conn.send(payload); } catch (_) {}
+      }
+    }
+
+    // Bind instant pointerdown for zero-delay touch response
+    document.querySelectorAll('[data-key]').forEach((btn) => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btn.classList.add('pressed');
+        buzz(btn.dataset.key === 'START' ? 28 : 16);
+        sendPayload({ type: 'BTN', key: btn.dataset.key });
+      });
+      const release = () => btn.classList.remove('pressed');
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('pointerleave', release);
+    });
+
+    document.querySelectorAll('[data-act]').forEach((btn) => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        btn.classList.add('pressed');
+        buzz(14);
+        sendPayload({ type: 'ACTION', action: btn.dataset.act });
+      });
+      const release = () => btn.classList.remove('pressed');
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('pointerleave', release);
+    });
+
+    document.getElementById('btn-reconnect').addEventListener('click', () => {
+      buzz(12);
+      connectToRoom(roomCode);
+    });
+
+    document.getElementById('btn-fs').addEventListener('click', () => {
+      buzz(12);
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      }
+    });
+
+    document.getElementById('btn-join').addEventListener('click', () => {
+      connectToRoom(roomInput.value);
+    });
+
+    // Keep phone screen awake during gameplay
+    if ('wakeLock' in navigator) {
+      navigator.wakeLock.request('screen').catch(() => {});
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          navigator.wakeLock.request('screen').catch(() => {});
+        }
+      });
+    }
+
+    if (roomCode.length === 4) {
+      connectToRoom(roomCode);
+    } else {
+      overlay.classList.remove('hidden');
+      roomInput.focus();
+    }
+  </script>
+</body>
+
+</html>

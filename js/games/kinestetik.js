@@ -253,6 +253,8 @@ let lastLaneTime = 0;
 let prevMetricY = null;
 let lastVelY = 0;
 let laneQueueTimer = null;
+let lastAcceptedCenterX = null;
+let outlierFrameCount = 0;
 
 export function resetKinCalibration() {
   calibSamples = [];
@@ -267,6 +269,8 @@ export function resetKinCalibration() {
   lastLaneTime = 0;
   prevMetricY = null;
   lastVelY = 0;
+  lastAcceptedCenterX = null;
+  outlierFrameCount = 0;
   if (laneQueueTimer) { clearTimeout(laneQueueTimer); laneQueueTimer = null; }
   console.log('[Kinestetik] Kalibrasi sensor di-reset.');
 }
@@ -376,7 +380,23 @@ function updateBodyTracking() {
       // Lebar bahu untuk normalisasi jarak kamera
       const currentWidth = Math.max(0.14, Math.abs(sNormL.x - sNormR.x));
 
-      // 1. AUTO-KALIBRASI POSISI BERDIRI AWAL (Sampel 20 frame pertama)
+      // 0. FILTER OUTLIER RUANG TERBUKA (Anti-loncat jika ada orang lewat di belakang kamera)
+      if (baselineCenterX != null && lastAcceptedCenterX != null) {
+        const dxJump = Math.abs(currentCenterX - lastAcceptedCenterX);
+        const dwJump = baselineWidth ? Math.abs(currentWidth - baselineWidth) / baselineWidth : 0;
+        if (dxJump > 0.34 || dwJump > 0.85) {
+          outlierFrameCount++;
+          // Abaikan 1–5 frame lonjakan tiba-tiba; terima hanya jika stabil >5 frame (pemain benar-benar pindah)
+          if (outlierFrameCount <= 5) {
+            return { hL, hR, fL, fR };
+          }
+        } else {
+          outlierFrameCount = 0;
+        }
+      }
+      lastAcceptedCenterX = currentCenterX;
+
+      // 1. AUTO-KALIBRASI POSISI BERDIRI AWAL (Sampel 25 frame pertama)
       if (baselineCenterX == null || calibSamples.length < 25) {
         calibSamples.push({ x: currentCenterX, y: currentMetricY, w: currentWidth });
         if (calibSamples.length >= 10) {
@@ -411,6 +431,28 @@ function updateBodyTracking() {
 
       const nowMs = performance.now();
 
+      // Auto-unlock pengaman agar state loncat/nunduk tidak pernah nyangkut saat pemain maju/mundur
+      if (beatSmasher.isJumping && (nowMs - lastJumpTime > 520 || relY > -0.08)) {
+        beatSmasher.isJumping = false;
+      }
+      if (beatSmasher.isDucking && (nowMs - lastDuckTime > 650 || relY < 0.08)) {
+        beatSmasher.isDucking = false;
+      }
+
+      // Adaptasi baseline tinggi & lebar bahu secara sangat pelan saat berdiri tegak diam
+      // (mengkompensasi pemain yang tanpa sadar melangkah maju/mundur di ruang terbuka)
+      if (
+        calibSamples.length >= 25 &&
+        !beatSmasher.isJumping &&
+        !beatSmasher.isDucking &&
+        Math.abs(relY) < 0.14 &&
+        Math.abs(lastVelY) < 0.012
+      ) {
+        baselineShoulderY = baselineShoulderY * 0.985 + currentMetricY * 0.015;
+        baselineWidth = baselineWidth * 0.985 + currentWidth * 0.015;
+        beatSmasher.baselineY = baselineShoulderY;
+      }
+
       // 3. DETEKSI LONCAT (JUMP) DENGAN HYSTERESIS & VELOCITY
       // Syarat: Bahu naik > 18% lebar bahu ATAU hentakan impuls naik > 10% dengan velY < -0.016
       const isJumpCondition = (relY < -0.18) || (relY < -0.10 && lastVelY < -0.016);
@@ -436,7 +478,7 @@ function updateBodyTracking() {
       prevDucking = isDuck;
 
       // Reset state loncat / nunduk jika sudah kembali ke zona netral tegak
-      if (Math.abs(relY) < 0.08) {
+      if (Math.abs(relY) < 0.10) {
         beatSmasher.isJumping = false;
         beatSmasher.isDucking = false;
       }
