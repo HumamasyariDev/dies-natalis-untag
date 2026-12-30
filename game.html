@@ -103,7 +103,13 @@
       <button id="btn-remote-pad" type="button"
         class="chip bg-white hover:bg-[#fde047] font-bold cursor-pointer whitespace-nowrap"
         title="Pilih Stik PS3 Asli atau Scan QR HP">
-        <span>🎮</span>
+        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="12" x2="10" y2="12"></line>
+          <line x1="8" y1="10" x2="8" y2="14"></line>
+          <circle cx="15.5" cy="13" r="0.8" fill="currentColor"></circle>
+          <circle cx="17.5" cy="11" r="0.8" fill="currentColor"></circle>
+          <path d="M5.5 7h13a3.5 3.5 0 0 1 3.4 4.3l-1 4.2a2.5 2.5 0 0 1-4.3 1L14.5 14h-5l-2.1 2.5a2.5 2.5 0 0 1-4.3-1l-1-4.2A3.5 3.5 0 0 1 5.5 7z"></path>
+        </svg>
         <span id="remote-pad-label">KONTROLER</span>
       </button>
       <button id="btn-bgm" type="button"
@@ -488,75 +494,124 @@
 
   <!-- MODAL PILIH KONTROLER: STIK PS3 ASLI vs SCAN QR HP -->
   <div id="remote-pad-modal"
-    class="fixed inset-0 z-50 bg-zinc-950/70 backdrop-blur-sm flex items-center justify-center hidden p-4">
+    class="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-sm flex items-center justify-center hidden p-4">
     <div
-      class="bg-[#fffdf5] border-[3px] border-zinc-900 shadow-[10px_10px_0_#111113] rounded-2xl max-w-2xl w-full overflow-hidden">
-      <div class="bg-[#dc2626] text-white px-5 py-3.5 border-b-[3px] border-zinc-900 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="font-display font-black text-base uppercase tracking-wider">🎮 PILIH KONTROLER BERMAIN</span>
-          <span id="remote-pad-code"
-            class="font-mono text-xs font-black bg-[#fde047] text-zinc-900 px-2.5 py-0.5 rounded-full border-2 border-zinc-900">----</span>
+      class="bg-white border-[2.5px] border-zinc-900 shadow-[6px_6px_0_#111113] rounded-2xl max-w-[740px] w-full overflow-hidden">
+      <!-- Header Strip -->
+      <div class="bg-[#faf8f5] border-b-2 border-zinc-900 px-5 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="assets/logo-untag-emblem.png" alt="UNTAG Surabaya" class="w-6 h-6 object-contain shrink-0" />
+          <div class="leading-tight min-w-0">
+            <h2 class="font-display font-black text-sm text-zinc-900 uppercase tracking-wide">PILIH KONTROLER</h2>
+            <p class="font-mono text-[9.5px] font-bold text-zinc-500 uppercase tracking-wider">Stik PS3 Fisik atau Stik Virtual HP</p>
+          </div>
         </div>
         <button id="btn-remote-pad-close" type="button"
-          class="font-mono text-xs font-black bg-white/95 hover:bg-[#fde047] text-zinc-900 px-2.5 py-1 rounded-lg border-2 border-zinc-900 cursor-pointer"
-          aria-label="Tutup modal kontroler">✕</button>
+          class="w-8 h-8 rounded-lg bg-white hover:bg-[#fde047] text-zinc-900 border-2 border-zinc-900 grid place-items-center cursor-pointer transition-colors shrink-0"
+          aria-label="Tutup modal kontroler">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
 
-      <div class="p-5 grid sm:grid-cols-2 gap-4 items-stretch">
-        <!-- OPSI 1: STIK PS3 ASLI / LAYAR SENTUH -->
-        <div class="bg-white border-[3px] border-zinc-900 rounded-2xl shadow-[4px_4px_0_#111113] p-4 flex flex-col justify-between gap-4">
+      <!-- Balanced 2-Column Split Body (tanpa card bersarang) -->
+      <div class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 bg-white">
+        <!-- Kolom Kiri: Stik PS3 Asli / Layar Sentuh -->
+        <div class="p-6 flex flex-col justify-between gap-4">
           <div>
-            <span class="inline-block font-mono text-[10px] font-black uppercase tracking-wider bg-zinc-900 text-[#fde047] px-2.5 py-0.5 rounded-full">
-              OPSI 1 · LANGSUNG
-            </span>
-            <h3 class="font-display font-black text-lg text-zinc-900 mt-2 leading-tight">
-              Stik PS3 Asli / Layar Sentuh
-            </h3>
-            <p class="text-xs font-semibold text-zinc-600 leading-relaxed mt-1.5">
-              Colok stik PS3 (USB/Bluetooth) lalu tekan tombol apa saja, atau langsung main pakai layar sentuh / keyboard.
+            <span class="font-mono text-[10px] font-extrabold text-zinc-400 uppercase tracking-widest block">01 · LANGSUNG</span>
+            <h3 class="font-display font-black text-lg text-zinc-900 mt-1 leading-tight">Stik PS3 / Layar Sentuh</h3>
+            <p class="text-xs font-medium text-zinc-600 leading-relaxed mt-1">
+              Colok stik PS3 lalu tekan tombol apa saja, atau langsung sentuh layar.
             </p>
-            <div class="flex items-center justify-center gap-2 mt-4 py-3 bg-[#faf8f5] border-2 border-zinc-900 rounded-xl">
-              <span class="w-9 h-9 rounded-full bg-[#16a34a] text-white border-2 border-zinc-900 grid place-items-center font-black text-sm">△</span>
-              <span class="w-9 h-9 rounded-full bg-[#dc2626] text-white border-2 border-zinc-900 grid place-items-center font-black text-sm">○</span>
-              <span class="w-9 h-9 rounded-full bg-[#2563eb] text-white border-2 border-zinc-900 grid place-items-center font-black text-sm">✕</span>
-              <span class="w-9 h-9 rounded-full bg-[#db2777] text-white border-2 border-zinc-900 grid place-items-center font-black text-sm">□</span>
-            </div>
-            <div id="remote-ps3-status"
-              class="font-mono text-[11px] font-bold text-zinc-700 bg-zinc-100 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3 text-center">
-              Menunggu stik PS3... / Siap Layar Sentuh
-            </div>
           </div>
-          <button id="btn-use-physical-pad" type="button"
-            class="id-action-btn bg-[#fde047] hover:bg-[#fbbf24] text-zinc-900 w-full text-xs">
-            GUNAKAN STIK PS3 / LAYAR →
-          </button>
+
+          <div class="h-[156px] flex items-center justify-center">
+            <svg viewBox="0 0 240 150" class="w-52 h-auto drop-shadow-[0_6px_0_rgba(17,17,19,0.12)]" aria-hidden="true">
+              <!-- Shoulder L1 / R1 -->
+              <rect x="34" y="18" width="44" height="12" rx="6" fill="#27272a" stroke="#111113" stroke-width="2.5"/>
+              <rect x="162" y="18" width="44" height="12" rx="6" fill="#27272a" stroke="#111113" stroke-width="2.5"/>
+              <!-- Sculpted Grips & Body -->
+              <path d="M52 26 h136 c22 0 38 16 42 42 l6 40 c3 20 -9 32 -25 32 c-11 0 -18 -7 -26 -20 l-14 -20 c-5 -6 -11 -8 -18 -8 h-66 c-7 0 -13 2 -18 8 l-14 20 c-8 13 -15 20 -26 20 c-16 0 -28 -12 -25 -32 l6 -40 c4 -26 20 -42 42 -42 z"
+                fill="#18181b" stroke="#111113" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Subtle top rim highlight -->
+              <path d="M56 32 h128 c15 0 27 8 33 22" fill="none" stroke="#3f3f46" stroke-width="2" stroke-linecap="round"/>
+              <!-- Left D-Pad dish -->
+              <circle cx="62" cy="66" r="24" fill="#111113" stroke="#27272a" stroke-width="2"/>
+              <rect x="57" y="48" width="10" height="12" rx="2" fill="#3f3f46"/>
+              <rect x="57" y="72" width="10" height="12" rx="2" fill="#3f3f46"/>
+              <rect x="44" y="61" width="12" height="10" rx="2" fill="#3f3f46"/>
+              <rect x="68" y="61" width="12" height="10" rx="2" fill="#3f3f46"/>
+              <!-- Center LEDs + SELECT / PS / START -->
+              <rect x="103" y="34" width="6" height="3" rx="1" fill="#ef4444"/>
+              <rect x="113" y="34" width="6" height="3" rx="1" fill="#3f3f46"/>
+              <rect x="123" y="34" width="6" height="3" rx="1" fill="#3f3f46"/>
+              <rect x="133" y="34" width="6" height="3" rx="1" fill="#3f3f46"/>
+              <rect x="97" y="61" width="12" height="5" rx="2" fill="#3f3f46"/>
+              <circle cx="120" cy="64" r="9" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+              <polygon points="134,59 145,63.5 134,68" fill="#fde047"/>
+              <!-- Analog Sticks -->
+              <circle cx="94" cy="96" r="14" fill="#27272a" stroke="#111113" stroke-width="2.5"/>
+              <circle cx="94" cy="96" r="9" fill="#3f3f46"/>
+              <circle cx="146" cy="96" r="14" fill="#27272a" stroke="#111113" stroke-width="2.5"/>
+              <circle cx="146" cy="96" r="9" fill="#3f3f46"/>
+              <!-- Right Face Buttons Dish -->
+              <circle cx="178" cy="66" r="24" fill="#111113" stroke="#27272a" stroke-width="2"/>
+              <circle cx="178" cy="49" r="7.5" fill="#27272a" stroke="#22c55e" stroke-width="2"/>
+              <polygon points="178,45 182,52 174,52" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="195" cy="66" r="7.5" fill="#27272a" stroke="#ef4444" stroke-width="2"/>
+              <circle cx="195" cy="66" r="3.2" fill="none" stroke="#ef4444" stroke-width="1.6"/>
+              <circle cx="178" cy="83" r="7.5" fill="#27272a" stroke="#3b82f6" stroke-width="2"/>
+              <path d="M175 80 l6 6 M181 80 l-6 6" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="161" cy="66" r="7.5" fill="#27272a" stroke="#ec4899" stroke-width="2"/>
+              <rect x="158" y="63" width="6" height="6" rx="0.8" fill="none" stroke="#ec4899" stroke-width="1.6"/>
+            </svg>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div id="remote-ps3-status"
+              class="font-mono text-[11px] font-bold text-zinc-500 bg-zinc-100 text-center py-1.5 px-3 rounded-lg">
+              Siap pakai layar sentuh · Menunggu stik PS3
+            </div>
+            <button id="btn-use-physical-pad" type="button"
+              class="id-action-btn bg-[#fde047] hover:bg-[#fbbf24] text-zinc-900 w-full text-xs">
+              LANJUT PAKAI STIK / LAYAR →
+            </button>
+          </div>
         </div>
 
-        <!-- OPSI 2: SCAN QR PAKAI HP (STIK PS3 VIRTUAL) -->
-        <div class="bg-white border-[3px] border-zinc-900 rounded-2xl shadow-[4px_4px_0_#111113] p-4 flex flex-col justify-between gap-3 text-center">
+        <!-- Kolom Kanan: Scan QR dari HP -->
+        <div class="p-6 flex flex-col justify-between gap-4 bg-[#faf8f5]/70">
           <div>
-            <span class="inline-block font-mono text-[10px] font-black uppercase tracking-wider bg-[#dc2626] text-white px-2.5 py-0.5 rounded-full">
-              OPSI 2 · TANPA STIK FISIK
-            </span>
-            <h3 class="font-display font-black text-lg text-zinc-900 mt-2 leading-tight">
-              Scan QR Pakai HP
-            </h3>
-            <p class="text-xs font-semibold text-zinc-600 leading-snug mt-1">
-              Scan QR pakai kamera HP, putar HP mendatar (<b>landscape</b>), langsung jadi Stik PS3!
-            </p>
-            <div class="inline-flex items-center justify-center p-2.5 bg-white border-[3px] border-zinc-900 rounded-2xl shadow-[3px_3px_0_#111113] mt-3">
-              <div id="remote-pad-qr" class="w-[184px] h-[184px] flex items-center justify-center font-mono text-xs text-zinc-500"></div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] font-extrabold text-[#dc2626] uppercase tracking-widest">02 · STIK VIRTUAL HP</span>
+              <span id="remote-pad-code"
+                class="font-mono text-[10px] font-black bg-[#fde047] text-zinc-900 px-2 py-0.5 rounded-full border border-zinc-900">----</span>
             </div>
-            <p id="remote-pad-url" class="font-mono text-[9.5px] font-bold text-zinc-500 mt-2 break-all"></p>
-            <div id="remote-pad-status"
-              class="font-mono text-[11px] font-bold text-zinc-600 bg-zinc-100 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-2">
-              Menyiapkan saluran Stik HP...
+            <h3 class="font-display font-black text-lg text-zinc-900 mt-1 leading-tight">Scan QR dari HP</h3>
+            <p class="text-xs font-medium text-zinc-600 leading-relaxed mt-1">
+              Scan pakai kamera HP, putar mendatar (landscape), langsung jadi DualShock 3.
+            </p>
+          </div>
+
+          <div class="h-[156px] flex items-center justify-center">
+            <div class="p-2 bg-white border-2 border-zinc-900 rounded-xl shadow-[3px_3px_0_#111113]">
+              <div id="remote-pad-qr" class="w-[140px] h-[140px] flex items-center justify-center font-mono text-[10px] text-zinc-400"></div>
             </div>
           </div>
-          <button id="btn-remote-pad-refresh" type="button"
-            class="id-action-btn bg-white hover:bg-zinc-100 text-zinc-900 w-full text-xs">
-            ↻ Buat Kode QR Baru
-          </button>
+
+          <div class="flex flex-col gap-2.5">
+            <div id="remote-pad-status"
+              class="font-mono text-[11px] font-bold text-zinc-500 bg-zinc-100 text-center py-1.5 px-3 rounded-lg">
+              Menunggu scan QR dari HP...
+            </div>
+            <button id="btn-remote-pad-refresh" type="button"
+              class="id-action-btn bg-white hover:bg-zinc-100 text-zinc-900 w-full text-xs">
+              Ganti Kode QR
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -618,7 +673,7 @@
   </div>
 
   <script src="js/html2canvas.min.js"></script>
-  <script type="module" src="js/game-main.js?v=147"></script>
+  <script type="module" src="js/game-main.js?v=148"></script>
 </body>
 
 </html>

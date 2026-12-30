@@ -58,11 +58,11 @@ export function updatePhysicalPadStatus(connected) {
   const el = $('remote-ps3-status');
   if (!el) return;
   if (connected) {
-    el.textContent = '✓ Stik PS3 Asli Terhubung!';
-    el.className = 'font-mono text-[11px] font-extrabold text-[#15803d] bg-[#dcfce7] border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3 text-center';
+    el.textContent = 'Stik PS3 Asli Terhubung';
+    el.className = 'font-mono text-[11px] font-bold text-[#15803d] bg-[#dcfce7] text-center py-1.5 px-3 rounded-lg';
   } else {
-    el.textContent = 'Menunggu stik PS3... / Siap Layar Sentuh';
-    el.className = 'font-mono text-[11px] font-bold text-zinc-700 bg-zinc-100 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3 text-center';
+    el.textContent = 'Siap pakai layar sentuh · Menunggu stik PS3';
+    el.className = 'font-mono text-[11px] font-bold text-zinc-500 bg-zinc-100 text-center py-1.5 px-3 rounded-lg';
   }
 }
 
@@ -81,17 +81,17 @@ function updateRemoteUI(status, detail = '') {
   }
   if (statusEl) {
     if (connected) {
-      statusEl.textContent = '✓ HP TERHUBUNG! Siap dipakai sebagai Stik PS3.';
-      statusEl.className = 'font-mono text-xs font-extrabold text-[#15803d] bg-[#dcfce7] border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3';
+      statusEl.textContent = 'HP Terhubung · Siap dipakai';
+      statusEl.className = 'font-mono text-[11px] font-bold text-[#15803d] bg-[#dcfce7] text-center py-1.5 px-3 rounded-lg';
     } else if (status === 'ready') {
-      statusEl.textContent = 'Menunggu scan QR dari kamera HP...';
-      statusEl.className = 'font-mono text-xs font-bold text-zinc-700 bg-amber-50 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3';
+      statusEl.textContent = 'Menunggu scan QR dari HP...';
+      statusEl.className = 'font-mono text-[11px] font-bold text-amber-800 bg-amber-100/80 text-center py-1.5 px-3 rounded-lg';
     } else if (status === 'error') {
-      statusEl.textContent = detail || 'Gagal tersambung ke server sinyal. Cek koneksi internet.';
-      statusEl.className = 'font-mono text-xs font-bold text-red-700 bg-red-50 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3';
+      statusEl.textContent = detail || 'Gagal tersambung. Cek koneksi internet.';
+      statusEl.className = 'font-mono text-[11px] font-bold text-red-700 bg-red-100 text-center py-1.5 px-3 rounded-lg';
     } else {
       statusEl.textContent = detail || 'Menyiapkan kode ruangan...';
-      statusEl.className = 'font-mono text-xs font-bold text-zinc-600 bg-zinc-100 border-2 border-zinc-900 rounded-xl px-3 py-2 mt-3';
+      statusEl.className = 'font-mono text-[11px] font-bold text-zinc-500 bg-zinc-100 text-center py-1.5 px-3 rounded-lg';
     }
   }
   handlers.onStatusChange(connected, roomCode);
@@ -100,11 +100,9 @@ function updateRemoteUI(status, detail = '') {
 function renderModalQr() {
   const qrBox = $('remote-pad-qr');
   const codeEl = $('remote-pad-code');
-  const urlEl = $('remote-pad-url');
   const url = getControllerUrl();
 
   if (codeEl) codeEl.textContent = roomCode;
-  if (urlEl) urlEl.textContent = url.replace(/^https?:\/\//, '');
   if (!qrBox) return;
 
   qrBox.innerHTML = '';
@@ -114,8 +112,8 @@ function renderModalQr() {
   }
   new window.QRCode(qrBox, {
     text: url,
-    width: 184,
-    height: 184,
+    width: 140,
+    height: 140,
     colorDark: '#111113',
     colorLight: '#ffffff',
     correctLevel: window.QRCode.CorrectLevel.M,
